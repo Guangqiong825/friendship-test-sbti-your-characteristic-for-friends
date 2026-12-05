@@ -1,0 +1,2894 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>如果友情有保质期，你在里面扮演什么「角色」？</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-paper: #FDF8F0;
+      --bg-kraft: #F3E5D0;
+      --card-surface: #FFFDF9;
+      --border-soft: #E5D4BD;
+      --ink-main: #3D312A;
+      --ink-sub: #6D5B50;
+      --ink-muted: #9A877A;
+      --terracotta: #D97757;
+      --amber: #E9A84C;
+      --sage: #6B9080;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-paper);
+      background-image:
+        radial-gradient(rgba(154, 135, 122, 0.24) 1px, transparent 1px),
+        linear-gradient(180deg, #FDF8F0 0%, #F7EFE2 100%);
+      background-size: 20px 20px, 100% 100%;
+      color: var(--ink-main);
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    /* 暖阳氛围光晕 */
+    body::before,
+    body::after {
+      content: '';
+      position: fixed;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(75px);
+    }
+
+    body::before {
+      width: 310px;
+      height: 310px;
+      top: -90px;
+      right: -90px;
+      background: rgba(233, 168, 76, 0.24);
+    }
+
+    body::after {
+      width: 330px;
+      height: 330px;
+      bottom: -95px;
+      left: -95px;
+      background: rgba(217, 119, 87, 0.18);
+    }
+
+    .font-serif-journal {
+      font-family: 'Noto Serif SC', serif;
+    }
+
+    .font-code {
+      font-family: 'Quicksand', 'Noto Sans SC', sans-serif;
+    }
+
+    /* 手账主卡片与牛皮纸子卡片 */
+    .journal-card {
+      background-color: var(--card-surface);
+      border: 2px solid var(--border-soft);
+      border-radius: 26px;
+      box-shadow: 0 12px 30px -10px rgba(61, 49, 42, 0.11);
+      position: relative;
+    }
+
+    .kraft-card {
+      background-color: var(--bg-kraft);
+      border: 1.5px dashed #D7C1A3;
+      border-radius: 20px;
+    }
+
+    .washi-tape {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.8deg);
+      width: 96px;
+      height: 22px;
+      border-radius: 3px;
+      opacity: 0.9;
+      box-shadow: 0 2px 4px rgba(61, 49, 42, 0.08);
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* 手工红印章 */
+    .red-stamp {
+      border: 2px solid #C84B31;
+      color: #C84B31;
+      border-radius: 8px;
+      padding: 2px 8px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      transform: rotate(-3deg);
+      display: inline-block;
+      background: rgba(200, 75, 49, 0.05);
+    }
+
+    /* 模切白边贴纸效果 */
+    .die-cut-svg {
+      filter:
+        drop-shadow(0 0 2.5px #FFFFFF)
+        drop-shadow(0 0 2.5px #FFFFFF)
+        drop-shadow(0 0 2.5px #FFFFFF)
+        drop-shadow(0 8px 16px rgba(61, 49, 42, 0.16));
+    }
+
+    /* 按钮体系 */
+    .btn-primary {
+      background: linear-gradient(135deg, #E28566 0%, #D97757 100%);
+      color: #FFFFFF;
+      border-radius: 20px;
+      box-shadow: 0 10px 22px -6px rgba(217, 119, 87, 0.44);
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 26px -6px rgba(217, 119, 87, 0.52);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-locked {
+      background: #E8DDD0;
+      color: #8C7A6B;
+      border: 1.5px dashed #CBB8A1;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-locked:hover {
+      background: #E0D2C2;
+    }
+
+    .btn-secondary {
+      background-color: #FFFDF9;
+      border: 1.5px solid #E5D4BD;
+      color: var(--ink-main);
+      border-radius: 18px;
+      box-shadow: 0 4px 12px -4px rgba(61, 49, 42, 0.07);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: #F8EFE2;
+      border-color: var(--amber);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* 答题选项 */
+    .quiz-option {
+      background-color: #FFFFFF;
+      border: 2px solid #EADCCB;
+      border-radius: 20px;
+      box-shadow: 0 4px 14px -4px rgba(61, 49, 42, 0.05);
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .quiz-option:hover {
+      border-color: var(--amber);
+      background-color: #FFFDF8;
+      transform: translateY(-1px);
+    }
+
+    .quiz-option.selected {
+      background: linear-gradient(135deg, #FFF3E2 0%, #FDE5CE 100%);
+      border-color: var(--terracotta);
+      box-shadow: 0 8px 20px -6px rgba(217, 119, 87, 0.24);
+    }
+
+    .quiz-option.selected .opt-letter {
+      background-color: var(--terracotta);
+      color: #FFFFFF;
+      border-color: var(--terracotta);
+    }
+
+    /* 顶部题号胶囊 */
+    .q-pill {
+      transition: all 0.18s ease;
+      cursor: pointer;
+    }
+
+    .q-pill.answered {
+      background-color: #DCECE4;
+      border-color: #6B9080;
+      color: #2B5644;
+    }
+
+    .q-pill.unanswered {
+      background-color: #FFFDF9;
+      border-color: #E2D1BC;
+      color: #9A877A;
+    }
+
+    .q-pill.ssr-pill {
+      background-color: #FEF3C7;
+      border-color: #E9A84C;
+      color: #92400E;
+    }
+
+    .q-pill.current {
+      background-color: #3D312A !important;
+      border-color: #3D312A !important;
+      color: #FFFDF9 !important;
+      transform: scale(1.1);
+      box-shadow: 0 3px 8px rgba(61, 49, 42, 0.25);
+    }
+
+    /* 可勾选手账印章贴纸 */
+    .habit-chip {
+      background: #FFFDF9;
+      border: 1.5px dashed #D7C1A3;
+      color: var(--ink-sub);
+      border-radius: 14px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .habit-chip.stamped {
+      background: #FFF0E5;
+      border: 1.5px solid #D97757;
+      color: #B34828;
+      font-weight: 700;
+      transform: rotate(-0.8deg);
+      box-shadow: 0 4px 10px -3px rgba(217, 119, 87, 0.22);
+    }
+
+    /* 动效与闲置动画 */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @keyframes tearDrop {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(5px); }
+    }
+    .anim-tear { animation: tearDrop 2s ease-in-out infinite; }
+
+    @keyframes steamRise {
+      0% { transform: translateY(0px); opacity: 0.3; }
+      50% { transform: translateY(-5px); opacity: 0.9; }
+      100% { transform: translateY(-10px); opacity: 0; }
+    }
+    .anim-steam { animation: steamRise 2.2s ease-out infinite; }
+    .anim-steam-delay { animation: steamRise 2.2s ease-out 1.1s infinite; }
+
+    @keyframes zapFlash {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(1.1); }
+    }
+    .anim-zap { animation: zapFlash 0.75s ease-in-out infinite; transform-origin: center; }
+
+    @keyframes barrelShake {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-1.2px, 1px); }
+      75% { transform: translate(1.2px, -1px); }
+    }
+    .anim-shake { animation: barrelShake 0.22s linear infinite; }
+
+    @keyframes chillFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3.5px); }
+    }
+    .anim-float { animation: chillFloat 2.6s ease-in-out infinite; }
+
+    @keyframes peepBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.1); }
+    }
+    .anim-blink { animation: peepBlink 3.4s infinite; transform-origin: center 60px; }
+
+    @keyframes wobbleLegs {
+      0%, 100% { transform: rotate(-1.8deg); }
+      50% { transform: rotate(1.8deg); }
+    }
+    .anim-wobble { animation: wobbleLegs 0.65s ease-in-out infinite; transform-origin: 120px 146px; }
+
+    @keyframes pulseSubmit {
+      0%, 100% { transform: scale(1); box-shadow: 0 10px 22px -6px rgba(217, 119, 87, 0.44); }
+      50% { transform: scale(1.03); box-shadow: 0 14px 28px -4px rgba(217, 119, 87, 0.72); }
+    }
+    .anim-pulse-submit { animation: pulseSubmit 0.9s ease-in-out 2; }
+  </style>
+</head>
+<body class="flex justify-center">
+
+  <!-- 主视口容器 -->
+  <div id="app" class="w-full max-w-[700px] min-h-screen px-4 sm:px-6 py-6 sm:py-8 flex flex-col justify-between relative z-10">
+
+    <!-- ==================== 视图 1：标题首页 (纯净版，不含图鉴与速查器) ==================== -->
+    <section id="view-landing" class="flex-1 flex flex-col justify-between animate-fade-up">
+      <div>
+        <!-- 顶部手账角标 -->
+        <div class="flex items-center justify-between mb-5">
+          <span class="inline-flex items-center gap-1.5 bg-[#FFFDF9] border border-[#E5D4BD] px-3.5 py-1.5 rounded-full text-xs font-bold text-[#6D5B50] shadow-2xs">
+            <span>📒</span>
+            <span>温暖手账 · 友情观察图鉴</span>
+          </span>
+          <span class="font-code text-xs font-bold text-[#9A877A]">ARCHIVE NO.20</span>
+        </div>
+
+        <!-- 主封面卡片 -->
+        <div class="journal-card p-6 sm:p-9 mt-2">
+          <div class="washi-tape" style="background-color: #E9A84C;"></div>
+
+          <div class="flex items-center gap-2 mb-3">
+            <span class="red-stamp text-[11px]">友情保鲜质检室</span>
+            <span class="text-xs font-bold text-[#9A877A]">20 道日常相处切片</span>
+          </div>
+
+          <h1 class="font-serif-journal text-2xl sm:text-4xl font-black text-[#3D312A] leading-snug tracking-tight mb-4">
+            如果友情有保质期，你在里面扮演什么「角色」？
+          </h1>
+
+          <p class="text-sm sm:text-base text-[#6D5B50] leading-relaxed mb-6">
+            临出门前突然社交电量归零？对普通人礼貌静音，只对置顶死党话痨发疯？20 道日常相处切片，测出你的友情真实底色，看看谁才是你的天选拍档。
+          </p>
+
+          <!-- 6 枚角色预告胶囊 -->
+          <div class="kraft-card p-4 sm:p-5 mb-7">
+            <div class="text-[11px] font-bold text-[#7C685A] mb-2.5 flex items-center justify-between">
+              <span>✨ 收录 12 种常规性格 + 2 种 SSR 稀世隐藏款</span>
+              <span>测完解锁完整档案</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-[#FFFDF9] border border-[#E5D4BD] text-[#57463B]">🐺 跨服吃醋孤狼</span>
+              <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-[#FFFDF9] border border-[#E5D4BD] text-[#57463B]">🚪 礼貌防盗门</span>
+              <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-[#FFFDF9] border border-[#E5D4BD] text-[#57463B]">🖥️ 赛博情感客服</span>
+              <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-[#FFFDF9] border border-[#E5D4BD] text-[#57463B]">🚩 操心命地陪导游</span>
+              <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-[#FFFDF9] border border-[#E5D4BD] text-[#57463B]">🦆 嘴硬王者死鸭子</span>
+              <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-[#FFFDF9] border border-[#E5D4BD] text-[#57463B]">📦 朋友圈诈尸冠军</span>
+            </div>
+          </div>
+
+          <!-- 唯一主行动按钮 -->
+          <button onclick="startQuiz()" class="btn-primary w-full py-4 px-6 font-bold text-base sm:text-lg flex items-center justify-center gap-2">
+            <span>翻开我的友情手账（20 题）</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+
+      <footer class="text-center text-[11px] text-[#9A877A] mt-8 pb-2">
+        受自我决定理论等人际关系心理学概念启发 · 仅供趣味自我观察与好友分享
+      </footer>
+    </section>
+
+    <!-- ==================== 视图 2：答题交互页 (支持题号跳转、手动上下题与严格完卷门禁) ==================== -->
+    <section id="view-quiz" class="hidden flex-1 flex flex-col justify-between animate-fade-up">
+      <div>
+        <!-- 顶部返回首页 & 幕次标签 -->
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <button onclick="goHome()" class="btn-secondary px-3 py-1.5 text-xs font-bold">
+            ← 首页
+          </button>
+          <span id="quiz-stage-badge" class="text-xs font-bold px-3 py-1.5 rounded-full bg-[#FFFDF9] border border-[#E5D4BD] text-[#6D5B50]">
+            第一幕 · 线上微信习惯
+          </span>
+          <span id="quiz-counter" class="font-code text-xs font-bold text-[#D97757]">第 1 / 20 题</span>
+        </div>
+
+        <!-- 可点击题号进度网格 (1~20，满足条件时动态出现 21) -->
+        <div class="journal-card p-3 mb-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#8C7A6B] mb-2 px-1">
+            <span>点击题号可随时回看或修改</span>
+            <div class="flex items-center gap-2.5">
+              <button id="auto-next-toggle" onclick="toggleAutoNext()" class="px-2.5 py-0.5 rounded-full border border-[#E5D4BD] bg-[#FFF8EE] text-[#D97757] font-bold hover:border-[#D97757] transition cursor-pointer">
+                ⚡ 选完自动下一题：开
+              </button>
+              <span id="answered-status-text" class="font-bold text-[#6B9080]">已答 0 / 20</span>
+            </div>
+          </div>
+          <div id="question-pills-grid" class="grid grid-cols-10 sm:grid-cols-11 gap-1.5">
+            <!-- 动态生成 1..20 (+21) 胶囊 -->
+          </div>
+        </div>
+
+        <!-- 未完成提示横幅（点击自动跳转首道漏题） -->
+        <div id="incomplete-banner" onclick="jumpToFirstUnanswered()" class="hidden mb-4 p-3.5 rounded-2xl bg-[#FFF2EE] border-2 border-[#D97757] text-xs sm:text-sm font-bold text-[#B34828] flex items-center justify-between gap-2 cursor-pointer shadow-xs hover:bg-[#FFE8E1] transition">
+          <span id="incomplete-banner-text">还有 3 道题没有完成，暂时无法生成你的友情保鲜档案。点击这里，继续完成测试。</span>
+          <span class="shrink-0 underline">去补答 →</span>
+        </div>
+
+        <!-- 题目主卡片 -->
+        <div class="journal-card p-6 sm:p-8">
+          <div id="quiz-tape" class="washi-tape" style="background-color: #E9A84C;"></div>
+
+          <!-- SSR 隐藏第 21 题专属提示条 -->
+          <div id="ssr-banner" class="hidden mb-4 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#FEF3C7] to-[#FDE68A] border border-[#E9A84C] text-xs font-black text-[#92400E] flex items-center justify-between">
+            <span>✨ 触发隐藏彩蛋 · 终极保鲜追问</span>
+            <span class="font-code">BONUS Q21</span>
+          </div>
+
+          <div class="flex items-center gap-2 mb-2.5">
+            <span id="question-num-tag" class="font-code text-xs font-bold px-2.5 py-0.5 rounded-md bg-[#F3E5D0] text-[#57463B]">Q01</span>
+            <span id="question-sub-hint" class="text-xs text-[#9A877A]">选中选项后将自动翻至下一题</span>
+          </div>
+
+          <h2 id="question-text" class="font-serif-journal text-lg sm:text-xl font-black text-[#3D312A] leading-relaxed mb-6">
+            题目加载中...
+          </h2>
+
+          <!-- 选项列表（点击高亮，不自动跳题） -->
+          <div id="options-list" class="space-y-3">
+            <!-- 动态插入选项 -->
+          </div>
+
+          <!-- 底部显式导航按钮：上一题 / 下一题 / 揭晓按钮 -->
+          <div class="mt-7 pt-5 border-t border-[#EFE3D2] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <button id="btn-prev" onclick="prevQuestion()" class="btn-secondary flex-1 sm:flex-none px-4 py-3 text-xs sm:text-sm font-bold">
+                ← 上一题
+              </button>
+              <button id="btn-next" onclick="nextQuestion()" class="btn-secondary flex-1 sm:flex-none px-5 py-3 text-xs sm:text-sm font-bold">
+                下一题 →
+              </button>
+            </div>
+
+            <button id="btn-submit" onclick="attemptSubmitTest()" class="btn-locked px-6 py-3 text-xs sm:text-sm font-black flex items-center justify-center gap-1.5">
+              <span>🔒</span>
+              <span id="btn-submit-label">揭晓我的保鲜档案</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center text-xs text-[#9A877A] mt-6">
+        全部题目作答完成后，即可解锁你的《个人友情保鲜档案》
+      </div>
+    </section>
+
+    <!-- ==================== 视图 3：深度手账结果页 ==================== -->
+    <section id="view-result" class="hidden flex-1 space-y-5 pb-12 animate-fade-up">
+      <!-- 顶部导航栏 -->
+      <div class="flex items-center justify-between gap-2">
+        <button onclick="goHome()" class="btn-secondary px-3.5 py-2 text-xs font-bold">
+          ← 返回首页
+        </button>
+        <div class="flex items-center gap-2">
+          <button onclick="restartQuiz()" class="btn-secondary px-3.5 py-2 text-xs font-bold">
+            🔄 重新测试
+          </button>
+          <button onclick="copyShareSummary()" class="btn-primary px-4 py-2 text-xs font-bold">
+            📋 复制保鲜档案
+          </button>
+        </div>
+      </div>
+
+      <!-- 模块 1：手账封面主卡 & 独立抽象手绘贴纸 -->
+      <div class="journal-card p-6 sm:p-8 text-center">
+        <div id="res-tape" class="washi-tape" style="background-color: #E9A84C;"></div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-3 pt-1">
+          <span class="font-code text-xs font-bold px-2.5 py-1 rounded-lg bg-[#3D312A] text-[#FFFDF9]" id="res-code">SOUR</span>
+          <span id="res-rarity" class="text-xs font-bold px-3 py-1 rounded-full bg-[#FFF3E0] text-[#B85D1E] border border-[#F0C996]">
+            人群分布约 5.8% · 高浓度偏爱型稀缺样本
+          </span>
+        </div>
+
+        <h2 class="text-xs font-bold tracking-widest text-[#9A877A] mb-1">《个人友情保鲜档案 · 观察手账》</h2>
+        <h1 id="res-name" class="font-serif-journal text-2xl sm:text-3xl font-black text-[#3D312A] mb-3">
+          跨服吃醋孤狼
+        </h1>
+
+        <!-- 专属抽象贴纸容器（无任何外部 IP 名称） -->
+        <div id="res-sticker" class="w-48 h-48 sm:w-56 sm:h-56 mx-auto my-2 flex items-center justify-center">
+        </div>
+
+        <!-- 一句话核心判词 -->
+        <div class="mt-4 px-4 py-3.5 rounded-2xl bg-[#F3E5D0]/65 border border-[#E5D2B7]">
+          <p id="res-quote" class="font-serif-journal text-sm sm:text-base font-bold text-[#3D312A]">
+            “对外人静音免打扰，唯独把你的唯一性盯得很紧。”
+          </p>
+        </div>
+
+        <!-- 3 个行为关键词 -->
+        <div id="res-tags" class="flex flex-wrap items-center justify-center gap-2 mt-4">
+        </div>
+      </div>
+
+      <!-- 模块 2：专属友情保质期标签 · 出厂质检单 -->
+      <div class="journal-card p-6 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="font-serif-journal text-lg font-black text-[#3D312A] flex items-center gap-2">
+            <span>🏷️</span>
+            <span>专属友情保质期 · 出厂质检单</span>
+          </h3>
+          <span id="res-decay-type" class="text-xs font-black px-3 py-1 rounded-lg bg-[#DCECE4] text-[#2B5644]">
+            玻璃密封罐型
+          </span>
+        </div>
+
+        <div class="space-y-3 text-xs sm:text-sm">
+          <div class="p-3.5 rounded-2xl bg-[#FAF3E8] border border-[#EADCCB]">
+            <div class="font-bold text-[#D97757] mb-1">⏳ 赏味期限</div>
+            <p id="res-shelf-life" class="text-[#4A3B32] leading-relaxed"></p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-2xl bg-[#F2F8F5] border border-[#CFE3D8]">
+              <div class="font-bold text-[#467561] mb-1">❄️ 最佳储存条件</div>
+              <p id="res-storage" class="text-[#4A3B32] leading-relaxed"></p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[#FFF6F4] border border-[#F2D4CD]">
+              <div class="font-bold text-[#C84B31] mb-1">⚠️ 变质预警信号</div>
+              <p id="res-spoil-sign" class="text-[#4A3B32] leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- 临期急救指南 -->
+          <div class="p-4 rounded-2xl bg-[#FFFDF8] border-2 border-dashed border-[#E2C6A2]">
+            <div class="font-bold text-[#B86B22] mb-2 flex items-center gap-1.5">
+              <span>🚑</span>
+              <span>临期急救指南（关系快过期时怎么办）</span>
+            </div>
+            <ul id="res-first-aid" class="space-y-1.5 text-[#4A3B32] leading-relaxed">
+            </ul>
+          </div>
+
+          <!-- 绝对相处禁区 -->
+          <div class="p-3.5 rounded-2xl bg-[#FDF2F0] border border-[#EBC4BD] flex items-start gap-3">
+            <span class="red-stamp text-[11px] shrink-0 mt-0.5">相处禁区</span>
+            <p id="res-taboo" class="text-[#7F271A] font-medium leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 模块 3：动态个体化友情成分表 & 变体微调批注 -->
+      <div class="journal-card p-6 sm:p-7">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-serif-journal text-lg font-black text-[#3D312A] flex items-center gap-2">
+            <span>🧪</span>
+            <span>你的专属友情成分表</span>
+          </h3>
+          <span class="text-[11px] font-bold text-[#9A877A]">按你的五维得分实时配比</span>
+        </div>
+
+        <!-- 堆叠成分条 -->
+        <div id="res-ingredient-bar" class="w-full h-4 rounded-full overflow-hidden flex gap-0.5 bg-[#EFE4D6] mb-4">
+        </div>
+
+        <div id="res-ingredients-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
+        </div>
+
+        <!-- 独特变体批注 -->
+        <div class="p-4 rounded-2xl bg-gradient-to-br from-[#FFF7EA] to-[#F9ECD8] border border-[#EBD0A8]">
+          <div id="res-subtype-title" class="text-xs font-black text-[#B35A19] mb-1">
+            ✨ 你的独特变体 · 专属观测批注
+          </div>
+          <p id="res-subtype-desc" class="text-xs sm:text-sm text-[#4A3B32] leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- 模块 4：五维友情观察坐标系 (1~5 分可视化条) -->
+      <div class="journal-card p-6 sm:p-7">
+        <div class="mb-4">
+          <h3 class="font-serif-journal text-lg font-black text-[#3D312A] flex items-center gap-2">
+            <span>📐</span>
+            <span>五维友情观察坐标系</span>
+          </h3>
+          <p class="text-[11px] text-[#9A877A] mt-1">
+            受人际关系与自我决定心理学概念启发，用于趣味自我观察
+          </p>
+        </div>
+
+        <div id="res-dimensions-list" class="space-y-4">
+        </div>
+      </div>
+
+      <!-- 模块 5：真诚剖白：表面微信台词 vs 真实内心戏 & 《友情使用说明书》 -->
+      <div class="journal-card p-6 sm:p-7">
+        <h3 class="font-serif-journal text-lg font-black text-[#3D312A] flex items-center gap-2 mb-4">
+          <span>💬</span>
+          <span>真诚剖白：表面微信台词 vs 真实内心戏</span>
+        </h3>
+
+        <div id="res-monologues" class="space-y-3.5 mb-5">
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-2xl bg-[#F3E5D0]/65 border border-[#E2CFAF] mb-5">
+          <div class="text-xs font-black text-[#57463B] mb-2 flex items-center gap-1.5">
+            <span>🕯️</span>
+            <span>写给你的真诚底色剖白</span>
+          </div>
+          <p id="res-sincere-essay" class="text-xs sm:text-sm text-[#3D312A] leading-relaxed"></p>
+        </div>
+
+        <div>
+          <div class="text-xs font-black text-[#3D312A] mb-2 flex items-center gap-1.5">
+            <span>📖</span>
+            <span>《友情使用说明书》 · 写给懂你的人</span>
+          </div>
+          <ul id="res-manual-list" class="space-y-2 text-xs sm:text-sm text-[#4A3B32] bg-[#FAF3E8] p-4 rounded-2xl border border-[#EADCCB]">
+          </ul>
+        </div>
+      </div>
+
+      <!-- 模块 6：可点选个性手账贴纸印章 -->
+      <div class="journal-card p-6 sm:p-7">
+        <div class="flex items-center justify-between mb-2.5">
+          <h3 class="font-serif-journal text-base sm:text-lg font-black text-[#3D312A] flex items-center gap-1.5">
+            <span>📌</span>
+            <span>盖上你的个性手账贴纸印章</span>
+          </h3>
+          <span id="stamped-count" class="text-xs font-bold text-[#D97757]">已盖章 2 枚</span>
+        </div>
+        <p class="text-[11px] text-[#9A877A] mb-3">点击下方手账贴纸，自由加盖到你的专属档案上：</p>
+
+        <div id="habit-stamps-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
+        </div>
+
+        <button onclick="restartQuiz()" class="btn-secondary w-full py-3 text-xs sm:text-sm font-bold">
+          🔄 重新测试一次
+        </button>
+      </div>
+
+      <!-- 模块 7：保质期化学反应 + 结果页底部专属区（双人保鲜速查器 & 14种角色全图鉴） -->
+      <div class="journal-card p-6 sm:p-7 space-y-6">
+        <div>
+          <h3 class="font-serif-journal text-lg font-black text-[#3D312A] flex items-center gap-2 mb-4">
+            <span>💞</span>
+            <span>保质期化学反应 · 天选搭子 vs 宿命天敌</span>
+          </h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-4 rounded-2xl bg-[#F2F8F5] border border-[#CFE3D8]">
+              <div class="text-[11px] font-black text-[#467561] mb-1">🍀 天选保鲜搭子</div>
+              <div id="res-soulmate-title" class="font-serif-journal text-base font-black text-[#264E3E] mb-1"></div>
+              <p id="res-soulmate-desc" class="text-xs text-[#4A3B32] leading-relaxed"></p>
+            </div>
+            <div class="p-4 rounded-2xl bg-[#FDF4F2] border border-[#EED0CA]">
+              <div class="text-[11px] font-black text-[#C84B31] mb-1">⚡ 宿命保鲜天敌</div>
+              <div id="res-nemesis-title" class="font-serif-journal text-base font-black text-[#7F271A] mb-1"></div>
+              <p id="res-nemesis-desc" class="text-xs text-[#4A3B32] leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 升级版「双人友情保鲜速查器」 -->
+        <div class="kraft-card p-4 sm:p-5">
+          <div class="text-sm font-serif-journal font-black text-[#3D312A] mb-1 flex items-center gap-1.5">
+            <span>🧪</span>
+            <span>双人友情保鲜速查器</span>
+          </div>
+          <p class="text-[11px] text-[#6D5B50] mb-3">已自动填入你的测试结果，选择好朋友的角色代号，生成双人保鲜诊断报告：</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3">
+            <div>
+              <label class="block text-[10px] font-bold text-[#7C685A] mb-1">你的角色</label>
+              <select id="pair-self-select" onchange="updatePairDiagnosis()" class="w-full text-xs font-bold px-3 py-2.5 rounded-xl bg-white border border-[#D7C1A3] text-[#3D312A] focus:outline-none focus:border-[#D97757]">
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-[#7C685A] mb-1">好朋友的角色（全部 14 种可选）</label>
+              <select id="pair-friend-select" onchange="updatePairDiagnosis()" class="w-full text-xs font-bold px-3 py-2.5 rounded-xl bg-white border border-[#D7C1A3] text-[#3D312A] focus:outline-none focus:border-[#D97757]">
+              </select>
+            </div>
+          </div>
+
+          <div class="bg-[#FFFDF9] rounded-2xl p-4 border border-[#E5D4BD] space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="pair-combo-name" class="font-serif-journal text-sm sm:text-base font-black text-[#D97757]"></span>
+              <span id="pair-shelf-badge" class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-[#FEF3C7] text-[#92400E]"></span>
+            </div>
+            <p id="pair-forecast" class="text-xs text-[#4A3B32] leading-relaxed"></p>
+            <div class="p-2.5 rounded-xl bg-[#FAF3E8] text-[11px] text-[#57463B] leading-relaxed" id="pair-mutual-tips"></div>
+            <div class="pt-1 flex items-center justify-between gap-2 border-t border-[#F0E4D4]">
+              <span id="pair-icebreaker-preview" class="text-[11px] text-[#6D5B50] italic line-clamp-1"></span>
+              <button onclick="copyPairIcebreaker()" class="shrink-0 px-3.5 py-1.5 rounded-xl bg-[#3D312A] text-white text-[11px] font-bold hover:bg-[#57463B] cursor-pointer">
+                复制微信暗号
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 全部 14 种友情角色档案图鉴（仅在结果页底部展示） -->
+        <div class="pt-2 border-t border-[#EFE3D2]">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h4 class="font-serif-journal text-base sm:text-lg font-black text-[#3D312A] flex items-center gap-1.5">
+                <span>🗂️</span>
+                <span>全部 14 种友情角色档案图鉴</span>
+              </h4>
+              <p class="text-[11px] text-[#9A877A]">点击任意角色卡片，查看其专属保质期标签与档案详情</p>
+            </div>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#FAF3E8] text-[#6D5B50]">12 常规 + 2 SSR</span>
+          </div>
+
+          <div id="all-roles-gallery" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <!-- 动态生成全部 14 张角色卡片 -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- 角色详情抽屉/弹窗（用于图鉴点击查看任意角色） -->
+  <div id="role-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#2A211B]/60 backdrop-blur-xs p-4">
+    <div class="bg-[#FFFDF9] border-2 border-[#E5D4BD] rounded-3xl max-w-md w-full max-h-[88vh] overflow-y-auto shadow-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-[#EFE3D2] pb-3">
+        <div class="flex items-center gap-2">
+          <span id="modal-role-code" class="font-code text-xs font-bold px-2.5 py-1 rounded-lg bg-[#3D312A] text-white">SOUR</span>
+          <h3 id="modal-role-name" class="font-serif-journal text-lg font-black text-[#3D312A]">跨服吃醋孤狼</h3>
+        </div>
+        <button onclick="closeRoleModal()" class="w-8 h-8 rounded-full bg-[#F3E5D0] hover:bg-[#E5D2B7] text-[#3D312A] font-bold flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+
+      <div class="text-center">
+        <div class="flex flex-wrap items-center justify-center gap-1.5 mb-2">
+          <span id="modal-role-rarity" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FFF3E0] text-[#B85D1E]"></span>
+          <span id="modal-role-decay" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#DCECE4] text-[#2B5644]"></span>
+        </div>
+        <div id="modal-role-svg" class="w-40 h-40 mx-auto my-1 flex items-center justify-center"></div>
+        <p id="modal-role-quote" class="font-serif-journal text-sm font-bold text-[#3D312A] mt-2"></p>
+      </div>
+
+      <div class="space-y-2.5 text-xs text-[#4A3B32]">
+        <div class="p-3 rounded-2xl bg-[#FAF3E8] border border-[#EADCCB]">
+          <span class="font-bold text-[#D97757]">⏳ 赏味期限：</span>
+          <span id="modal-role-shelf"></span>
+        </div>
+        <div class="p-3 rounded-2xl bg-[#F2F8F5] border border-[#CFE3D8]">
+          <span class="font-bold text-[#467561]">❄️ 最佳储存：</span>
+          <span id="modal-role-storage"></span>
+        </div>
+        <div class="p-3 rounded-2xl bg-[#FFFDF8] border border-[#EADCCB]">
+          <span class="font-bold text-[#3D312A]">🕯️ 性格底色：</span>
+          <span id="modal-role-essay"></span>
+        </div>
+      </div>
+
+      <button onclick="closeRoleModal()" class="btn-primary w-full py-3 text-xs font-bold">
+        收起档案卡
+      </button>
+    </div>
+  </div>
+
+  <!-- 底部 Toast 提示 -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-[#3D312A] text-[#FFFDF9] text-xs font-bold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+    已复制到剪贴板
+  </div>
+
+  <script>
+    // ==================== 1. 20 道主线题与精确权重 ====================
+    const QUESTIONS = [
+      {
+        id: 'Q1',
+        stage: '第一幕 · 线上微信习惯',
+        tape: '#E9A84C',
+        text: '好朋友已经整整一周没主动给你发消息了，你点开对话框时的动作是？',
+        options: [
+          { key: 'A', text: '直接甩个沙雕视频过去，顺带跟一句“人呢，被外星人抓走了？”', weights: { A: 0.5, C: -0.5 } },
+          { key: 'B', text: '刷到 ta 刚发的朋友圈，顺手点个赞就退出来了，没再多发消息', weights: { A: -0.5 } },
+          { key: 'C', text: '往上滑了两屏聊天记录，发现最后一句又是自己发的，默默锁屏把手机扣在桌上', weights: { A: -0.5, C: 0.5 } },
+          { key: 'D', text: '压根没注意日期，刷到好笑的段子随手转发过去，聊两句才发现上次说话是上周', weights: { A: -0.5, C: -0.5 }, tag: 'FLAT' }
+        ]
+      },
+      {
+        id: 'Q2',
+        stage: '第一幕 · 线上微信习惯',
+        tape: '#E9A84C',
+        text: '微信消息列表里躺着好几条未读消息，你平时的回复习惯是？',
+        options: [
+          { key: 'A', text: '置顶的那一两个人秒回，其余人的对话框经常在列表里躺到天荒地老', weights: { B: 0.5 } },
+          { key: 'B', text: '看到小红点就顺手点开回掉，尤其是群里喊人或者有事找的时候', weights: { B: -0.5 } },
+          { key: 'C', text: '经常隔好几个小时甚至两天才统一清理一次未读，回完继续失踪', weights: { A: -0.5, C: -0.5 } },
+          { key: 'D', text: '能用一张表情包回绝的，绝对不多打一个标点符号', weights: {} }
+        ]
+      },
+      {
+        id: 'Q3',
+        stage: '第一幕 · 线上微信习惯',
+        tape: '#E9A84C',
+        text: '刚被拉进一个几十人的新群，大家正刷屏发“新人报到”和表情包，你的状态是？',
+        options: [
+          { key: 'A', text: '群里一个字没冒泡，反手把群里的奇葩发言截图发给死党狂吐槽', weights: { A: -0.5, B: 0.5 } },
+          { key: 'B', text: '复制粘贴一句“大家好”，发完立刻把群消息设为“免打扰”', weights: { A: -0.5 } },
+          { key: 'C', text: '迅速接住话题开始斗图，顺便问一句“晚上有一起拼单点奶茶的吗”', weights: { A: 0.5, B: -0.5 } },
+          { key: 'D', text: '群里潜水，有人单独加好友私聊才一板一眼地礼貌回复', weights: { A: -0.5, B: 0.5 } }
+        ]
+      },
+      {
+        id: 'Q4',
+        stage: '第一幕 · 线上微信习惯',
+        tape: '#E9A84C',
+        text: '在朋友圈或社交平台发日常动态时，你的可见范围习惯是？',
+        options: [
+          { key: 'A', text: '分组极其精密，发疯和脆弱只对核心几人可见，对外人永远岁月静好', weights: { B: 0.5 } },
+          { key: 'B', text: '基本不分组、全员可见，反正发的内容对谁都差不多', weights: { B: -0.5 } },
+          { key: 'C', text: '朋友圈长年长草不营业，有话只私发给置顶的那一两个人', weights: { A: -0.5, B: 0.5 } },
+          { key: 'D', text: '懒得设分组，但经常发完过两天又顺手设为仅自己可见', weights: {} }
+        ]
+      },
+      {
+        id: 'Q5',
+        stage: '第一幕 · 线上微信习惯',
+        tape: '#E9A84C',
+        text: '你正对着屏幕疯狂赶工，刷朋友圈却看到好朋友和一群人聚餐的九宫格大合照，你会？',
+        options: [
+          { key: 'A', text: '先点个赞，转头私聊敲过去一行字：“好啊，背着我偷偷快活是吧？”', weights: { A: 0.5, C: 0.5 } },
+          { key: 'B', text: '盯着合照里紧挨着的两个人看了五秒，退出朋友圈继续叹气干活', weights: { C: 0.5 } },
+          { key: 'C', text: '顺手在底下留个言“帮我多吃两口”，切回文档继续敲键盘', weights: { C: -0.5, D: -0.5 }, tag: 'FLAT' },
+          { key: 'D', text: '直接把定位截图甩到私聊框：“看着不错，下周末原班人马带我再吃一顿”', weights: { A: 0.5, C: -0.5 }, tag: 'BOWL' }
+        ]
+      },
+      {
+        id: 'Q6',
+        stage: '第二幕 · 线下聚会与边界',
+        tape: '#6B9080',
+        text: '好不容易凑齐几个老友约好周末见面，临近出发前，你通常的状态是？',
+        options: [
+          { key: 'A', text: '提前三天就把路线、餐厅排队号和每个人的忌口全安排妥当', weights: { A: 0.5, D: 0.5, E: -0.5 } },
+          { key: 'B', text: '出门前发现自己实在没精力了，提前跟大家说一声改天再约，今天先把电量充回来', weights: { A: -0.5, C: -0.5, E: 0.5 } },
+          { key: 'C', text: '群里永远只回“我都行、发定位”，不看攻略，到点带张嘴准时出现', weights: { A: -0.5, C: -0.5 }, tag: 'BOWL' },
+          { key: 'D', text: '出门前还在磨磨蹭蹭喊懒得动，真到了现场比谁都放得开', weights: { D: 0.5 } }
+        ]
+      },
+      {
+        id: 'Q7',
+        stage: '第二幕 · 线下聚会与边界',
+        tape: '#6B9080',
+        text: '好朋友兴致勃勃地给你发来 ta 刚买的奇葩单品，或者讲了个冷到极点的笑话，你会？',
+        options: [
+          { key: 'A', text: '立刻发一串感叹号加表情包，把 ta 夸得找不着北', weights: { A: 0.5, D: 0.5 } },
+          { key: 'B', text: '毫不留情甩过去一句：“你认真的吗？趁七天无理由赶紧退了吧哈哈”', weights: { A: 0.5, D: -0.5 } },
+          { key: 'C', text: '实事求是分析：“颜色还行，但这个版型配你平时的衣服不太搭”', weights: { D: -0.5 } },
+          { key: 'D', text: '配合地哈哈两声把话接过去，顺手把话题切到其他日常八卦上', weights: { A: -0.5 } }
+        ]
+      },
+      {
+        id: 'Q8',
+        stage: '第二幕 · 线下聚会与边界',
+        tape: '#6B9080',
+        text: '你把手机递给好朋友看一张照片，对方看完顺手就往左滑起了你的相册，你会？',
+        options: [
+          { key: 'A', text: '笑着自然把手机接回来锁屏，顺手切回刚才那张图递过去', weights: { E: 0.5 } },
+          { key: 'B', text: '表面不动声色，心里瞬间紧绷，默默把手机拿回来，以后不会再随便把手机交给别人', weights: { E: 0.5 } },
+          { key: 'C', text: '毫无防备，“随便翻呗，我相册里全是丑照没什么不能看的”', weights: { B: -0.5, E: -0.5 } },
+          { key: 'D', text: '直接伸手按住屏幕：“哎别往左滑，后面是我的私人领地！”', weights: { A: 0.5, E: 0.5 } }
+        ]
+      },
+      {
+        id: 'Q9',
+        stage: '第二幕 · 线下聚会与边界',
+        tape: '#6B9080',
+        text: '和好朋友一起出去旅游，逛到下午你已经腿酸电量耗尽，但对方还兴致勃勃想继续逛，你会？',
+        options: [
+          { key: 'A', text: '哪怕腿快走断了也咬牙陪到底，觉得好不容易出来玩不能扫了朋友的兴', weights: { D: 0.5, E: -0.5 } },
+          { key: 'B', text: '坦诚说自己先回酒店躺着休息，约定好晚饭时间再集合，各玩各的很自在', weights: { D: -0.5, E: 0.5 } },
+          { key: 'C', text: '坦诚说出自己电量耗尽，跟朋友商量把后面的行程往后挪，或者说服 ta 一起先回酒店歇会儿再说', weights: { A: 0.5, E: 0.5 } },
+          { key: 'D', text: '主动帮对方查好接下来要去的那家店路线，安顿好 ta 后自己再回酒店', weights: { A: 0.5, D: 0.5 } }
+        ]
+      },
+      {
+        id: 'Q10',
+        stage: '第二幕 · 线下聚会与边界',
+        tape: '#6B9080',
+        text: '快到好朋友生日，或者你刚收到对方送的一份礼物时，你平时的往来习惯是？',
+        options: [
+          { key: 'A', text: '悄悄估一下对方送礼的大致价位，回送一份价值相当、体面不欠人情的', weights: { C: 0.5 } },
+          { key: 'B', text: '平时看到适合对方的东西就随手买了，不挑日子也不算谁送得多谁送得少', weights: { C: -0.5 } },
+          { key: 'C', text: '提前半个月就开始纠结挑礼物，生怕对方觉得自己不够重视这段关系', weights: { C: 0.5, D: 0.5 } },
+          { key: 'D', text: '干脆直接发红包或者带去大吃一顿买单，图个痛快省得挑花眼', weights: { A: 0.5, C: -0.5 } }
+        ]
+      },
+      {
+        id: 'Q11',
+        stage: '第三幕 · 性格磨合与圈层',
+        tape: '#D97757',
+        text: '身边有个平时极其被动、几乎从不主动找人聊天的朋友，你通常怎么跟 ta 处？',
+        options: [
+          { key: 'A', text: '隔三差五就去戳一下，哪怕对方只回个“嗯”也能单方面聊出花来', weights: { A: 0.5, C: -0.5, E: -0.5 } },
+          { key: 'B', text: 'ta 不发消息我也不发，各自安静待在列表里，逢年过节互祝快乐', weights: { A: -0.5, C: -0.5 } },
+          { key: 'C', text: '刷到合适的小玩意或好玩的事会顺手发给 ta，确认一下近况', weights: { D: 0.5 } },
+          { key: 'D', text: '试探着找过两次见对方反应平平，之后就把对话框滑到底部不再主动开口', weights: { A: -0.5, C: 0.5, D: -0.5 } }
+        ]
+      },
+      {
+        id: 'Q12',
+        stage: '第三幕 · 性格磨合与圈层',
+        tape: '#D97757',
+        text: '反过来，如果身边有个精力旺盛、每天有八百个梗要分享的朋友，你们相处时通常是什么画面？',
+        options: [
+          { key: 'A', text: '两个人凑一起疯狂接梗，聊天记录每天都能刷出几百条未读', weights: { A: 0.5 } },
+          { key: 'B', text: '听 ta 眉飞色舞讲半天，在旁边负责鼓掌大笑、顺便递水', weights: { A: -0.5, D: 0.5 } },
+          { key: 'C', text: '刚开始还能聊得挺嗨，两个小时后开始眼神放空，直接跟朋友说自己想先回家休息', weights: { A: -0.5, E: 0.5 } },
+          { key: 'D', text: '由着 ta 在前面闹，自己在旁边帮忙看着时间、提醒别忘了拿东西', weights: { D: -0.5 } }
+        ]
+      },
+      {
+        id: 'Q13',
+        stage: '第三幕 · 性格磨合与圈层',
+        tape: '#D97757',
+        text: '刷动态发现你最好的朋友最近和另一个新认识的人天天黏在一起，你的第一反应是？',
+        options: [
+          { key: 'A', text: '顺手点个赞，觉得朋友多认识志同道合的人挺好的，完全不会多想', weights: { B: -0.5, C: -0.5 } },
+          { key: 'B', text: '回复一句“看起来挺热闹呀”，然后默默点开那个新朋友的主页翻了三遍', weights: { C: 0.5, D: 0.5 } },
+          { key: 'C', text: '随口问一句“你们最近常一起玩吗”，心里把对方从“第一顺位”往后挪了一格', weights: { C: 0.5, D: -0.5 } },
+          { key: 'D', text: '眼睛一亮：太好了，以后凑局吃火锅终于能多点两个硬菜了', weights: { C: -0.5 }, tag: 'BOWL' }
+        ]
+      },
+      {
+        id: 'Q14',
+        stage: '第三幕 · 性格磨合与圈层',
+        tape: '#D97757',
+        text: '一个两三年没联系的老朋友突然发来消息：“周末出来吃顿饭？”，你的反应是？',
+        options: [
+          { key: 'A', text: '秒回“走起！”，顺手把餐厅订好，准备把这几年的瓜一次性聊个遍', weights: { A: 0.5, B: -0.5 } },
+          { key: 'B', text: '脑子里先预演了一遍会不会冷场，犹豫半天还是礼貌答应去见一面', weights: { A: -0.5, B: 0.5 } },
+          { key: 'C', text: '先在脑海里倒带当年为什么突然断联，带着几分警惕去赴约', weights: { C: 0.5 } },
+          { key: 'D', text: '爽快答应！见面一句“好久不见”直接接上话茬，仿佛上周刚见过', weights: { C: -0.5 } }
+        ]
+      },
+      {
+        id: 'Q15',
+        stage: '第四幕 · 情绪托底与价值观',
+        tape: '#8C6BB1',
+        text: '凌晨一点，好朋友突然发来一串 60 秒语音，带着哭腔说自己搞砸了大事/被坑惨了，你会？',
+        options: [
+          { key: 'A', text: '瞬间清醒坐起来，直接拨语音电话过去，陪 ta 一起吐槽到天亮', weights: { A: 0.5, D: 0.5, E: -0.5 } },
+          { key: 'B', text: '听完先冷静理清头绪，直接发过去“1、2、3”三条具体补救建议', weights: { D: -0.5 } },
+          { key: 'C', text: '嘴上回一句“早跟你说过你不听，下次长点记性”，顺手给 ta 点了份夜宵', weights: { C: 0.5, D: -0.5 } },
+          { key: 'D', text: '先确认对方没有紧急危险，再坦诚告诉 ta 自己现在实在太困了，明天睡醒第一时间找 ta 聊', weights: { A: -0.5, E: 0.5 } }
+        ]
+      },
+      {
+        id: 'Q16',
+        stage: '第四幕 · 情绪托底与价值观',
+        tape: '#8C6BB1',
+        text: '你自己遇到特别委屈或心态崩了的事情时，第一反应是？',
+        options: [
+          { key: 'A', text: '平时总听别人倒苦水，轮到自己出事反而把朋友圈一关，谁也不告诉', weights: { B: 0.5 } },
+          { key: 'B', text: '自己关在房间里复盘原因、列解决方案，觉得找人哭诉解决不了问题', weights: { D: -0.5 } },
+          { key: 'C', text: '立刻给最铁的朋友弹语音，从头到尾吐槽一遍心里就痛快了', weights: { A: 0.5, D: 0.5 } },
+          { key: 'D', text: '先把烦心事扔一边，直接出门找家热气腾腾的夜宵摊坐下再说', weights: { C: -0.5 } }
+        ]
+      },
+      {
+        id: 'Q17',
+        stage: '第四幕 · 情绪托底与价值观',
+        tape: '#8C6BB1',
+        text: '好朋友明明知道某个决定大概率会踩坑（比如复合或冲动辞职），但还是兴冲冲来问你意见，你会？',
+        options: [
+          { key: 'A', text: '苦口婆心按头劝阻，甚至想替 ta 做决定，生怕对方吃亏', weights: { A: 0.5, E: -0.5 } },
+          { key: 'B', text: '客观把风险摆在桌面上，最后补一句“路是你自己选的，决定了我就支持”', weights: { D: -0.5, E: 0.5 } },
+          { key: 'C', text: '虽然觉得这个决定不太靠谱，但还是答应陪 ta 一起承担后果，ta 需要什么自己尽量帮忙', weights: { D: 0.5, E: -0.5 } },
+          { key: 'D', text: '叹口气说“你心里早就有答案了吧，这次我就不拦着了”', weights: { E: 0.5 } }
+        ]
+      },
+      {
+        id: 'Q18',
+        stage: '第四幕 · 情绪托底与价值观',
+        tape: '#8C6BB1',
+        text: '你和好朋友之间爆发了一次挺严重的误会，气氛一度降到冰点，接下来几天你会？',
+        options: [
+          { key: 'A', text: '憋不住一点！当晚就直接敲开对话框，把各自的想法摊开说清楚', weights: { A: 0.5, C: -0.5 } },
+          { key: 'B', text: '先各自消失几天，等双方都冷静下来，再心平气和复盘事情本身', weights: { D: -0.5 } },
+          { key: 'C', text: '见面照样能说能笑，但从此聊天不再交底，那件事一直记在心里', weights: { A: -0.5, C: 0.5 } },
+          { key: 'D', text: '懒得再去反复解释或讨好求和，既然想法不在一个频道，干脆各过各的日子，不强求非要和好', weights: { A: -0.5, E: 0.5 } }
+        ]
+      },
+      {
+        id: 'Q19',
+        stage: '第四幕 · 情绪托底与价值观',
+        tape: '#8C6BB1',
+        text: '如果一段友情不知不觉走到了“不怎么联系、也没有共同话题”的阶段，你的态度是？',
+        options: [
+          { key: 'A', text: '心里觉得特别可惜，会刻意找借口约饭，试图把关系拉回从前', weights: { A: 0.5, C: 0.5, E: -0.5 } },
+          { key: 'B', text: '坦然接受友情是有阶段性的，既然已经不在同一频道，就安静把彼此留在回忆里，不再刻意打扰', weights: { C: -0.5, E: 0.5 } },
+          { key: 'C', text: '翻看以前的合照有点伤感，但只要对方不主动，自己也绝不迈出第一步', weights: { A: -0.5, D: 0.5 } },
+          { key: 'D', text: '平时各忙各的，几个月不联系也觉得很正常，从来不会因为联系少了就怀疑这段友情。只要哪天重新聊起来，依然能一秒接上话茬，有事也照样愿意搭把手', weights: { B: -0.5, C: -0.5 } }
+        ]
+      },
+      {
+        id: 'Q20',
+        stage: '第四幕 · 情绪托底与价值观',
+        tape: '#8C6BB1',
+        text: '最后一题：如果用一句话形容你心里“最理想的友情状态”，你会选？',
+        options: [
+          { key: 'A', text: '“对外人我可以懒得开口，但唯独对你有求必应、偏爱到底。”', weights: { B: 0.5, C: 0.5 } },
+          { key: 'B', text: '“不查岗、不翻旧账、不问为什么没回消息，见面开心，分开各自精彩，谁也不必为了友情牺牲自己的生活。”', weights: { C: -0.5, E: 0.5 }, tag: 'FLAT' },
+          { key: 'C', text: '“平时互损互怼百无禁忌，真遇上事永远第一个站出来帮我扛。”', weights: { A: 0.5, D: -0.5 } },
+          { key: 'D', text: '“日常保持各自的清静，不必事事参与彼此的生活，但关键时刻永远清醒靠谱、彼此托底。”', weights: { E: 0.5 } }
+        ]
+      }
+    ];
+
+    // 动态隐藏第 21 题
+    const HIDDEN_QUESTIONS = {
+      FLAT: {
+        id: 'Q21',
+        target: 'FLAT',
+        text: '【隐藏追问 · 第 21 题】如果好朋友整整一周没回你微信，第八天突然发来一张路边小猫的照片，你的第一反应是？',
+        options: [
+          { key: 'A', text: '完全没意识到已经过了一周，顺手回一张更搞笑的表情包', unlock: true },
+          { key: 'B', text: '虽然嘴上不说，但心里还是会琢磨 ta 这周去哪了', unlock: false }
+        ]
+      },
+      BOWL: {
+        id: 'Q21',
+        target: 'BOWL',
+        text: '【隐藏追问 · 第 21 题】朋友聚会临时决定去一家你从来没听过、评分也不高的神秘小店，你的态度是？',
+        options: [
+          { key: 'A', text: '太好了又有新馆子可以试！只要管饱管吃，去哪我都捧场', unlock: true },
+          { key: 'B', text: '还是有点犹豫，忍不住偷偷打开点评软件查一下踩不踩雷', unlock: false }
+        ]
+      }
+    };
+
+    // ==================== 2. 14 种完整角色档案与独立无 IP 文字抽象 SVG 贴纸 ====================
+    const ROLES = {
+      SOUR: {
+        code: 'SOUR',
+        name: '跨服吃醋孤狼',
+        coords: [3, 5, 5, 3, 3],
+        coreWeights: [1, 1.5, 1.5, 1, 1],
+        softGuardC: 3.5,
+        ssr: false,
+        tapeColor: '#E9A84C',
+        rarity: '人群分布约 5.8% · 高浓度偏爱型稀缺样本',
+        quote: '“对外人静音免打扰，唯独把你的唯一性盯得很紧。”',
+        tags: ['#对外静音对内独占', '#暗自翻主页侦探', '#渴望被置顶偏爱'],
+        decayType: '玻璃密封罐型',
+        shelfLife: '在“真空偏爱”状态下终身有效；一旦发现自己从“置顶唯一”变成“群发之一”，赏味期立刻清零。',
+        storage: '置于排他性偏爱环境中，定期投喂“只告诉过你”的专属秘密与细节。',
+        spoilSign: '突然变得极其懂事，礼貌回复“挺好的呀”，连阴阳怪气都懒得开口。',
+        firstAid: [
+          '① 切忌当面辩解“我和别人只是普通朋友”，越解释越扣分；',
+          '② 直接发一条专属偏爱信号（如“刚看到这个第一个就想到你”）；',
+          '③ 单独约一顿只有你们两个人的饭局，把唯一感重新补满。'
+        ],
+        taboo: '严禁在 ta 面前频繁夸赞新认识的朋友，或未报备直接带第三人空降二人局。',
+        ingredientLabels: [
+          { name: '排他占有欲浓度', color: '#D97757', key: 'C' },
+          { name: '对外静音隔离层', color: '#6B9080', key: 'B' },
+          { name: '口是心非试探欲', color: '#E9A84C', key: 'A' },
+          { name: '冷静观察防备心', color: '#8C6BB1', key: 'E' }
+        ],
+        monologues: [
+          {
+            scene: '场景：刷朋友圈看到死党和新朋友吃火锅没喊你',
+            sent: '“哇看起来好好吃呀，你们玩得开心~[微笑]”',
+            inner: '“好啊，上周我约你你说忙，今天跟新认识的倒是吃得挺欢。行，小本本已记下。”'
+          },
+          {
+            scene: '场景：平时群里有人艾特你周末大聚会',
+            sent: '“抱歉这周家里有点事，下次再聚！”',
+            inner: '“跟不熟的人社交好累，有这时间我宁愿在家躺着等置顶消息。”'
+          }
+        ],
+        sincereEssay: '你的“吃醋”从来不是小气，而是因为你对一般人实在太懒得营业了——你把仅有的社交热情全部押注在极少数人身上，所以格外害怕自己的真心被稀释。你嘴上不说，其实每一次默默翻看对方新朋友的主页，都是在小心翼翼地确认自己是不是还被珍视。',
+        manualSteps: [
+          '不用每天汇报行程，但一定要让 ta 感受到“我在你心里是特别的”；',
+          '发现 ta 突然安静客气时，直接投喂专属偏爱即可满血复活。'
+        ],
+        soulmate: { code: 'POKE', reason: '对方高频破冰、毫不吝啬表达偏爱，能精准喂饱你的安全感。' },
+        nemesis: { code: 'TOUR', reason: '对方对谁都自来熟、热衷攒大局，极易触发你的独占欲警报。' },
+        svg: `
+          <svg viewBox="0 0 220 220" class="w-full h-full die-cut-svg" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="110" cy="116" r="82" fill="#FFFFFF"/>
+            <!-- 细雨 -->
+            <line x1="48" y1="52" x2="42" y2="66" stroke="#93C5FD" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="170" y1="48" x2="164" y2="62" stroke="#93C5FD" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="178" y1="84" x2="172" y2="98" stroke="#93C5FD" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- 灰狼耳朵 -->
+            <path d="M68 76 L58 34 L94 58 Z" fill="#94A3B8" stroke="#3D312A" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M70 70 L64 44 L86 58 Z" fill="#CBD5E1"/>
+            <path d="M152 76 L162 34 L126 58 Z" fill="#94A3B8" stroke="#3D312A" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M150 70 L156 44 L134 58 Z" fill="#CBD5E1"/>
+            <!-- 灰狼身体与脑袋 -->
+            <ellipse cx="110" cy="154" rx="44" ry="34" fill="#94A3B8" stroke="#3D312A" stroke-width="3"/>
+            <ellipse cx="110" cy="106" rx="46" ry="42" fill="#94A3B8" stroke="#3D312A" stroke-width="3"/>
+            <path d="M72 114 Q110 138 148 114 Q142 144 110 146 Q78 144 72 114 Z" fill="#F1F5F9"/>
+            <!-- 幽怨眼神 -->
+            <path d="M80 94 L100 99" stroke="#3D312A" stroke-width="3" stroke-linecap="round"/>
+            <path d="M140 94 L120 99" stroke="#3D312A" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="90" cy="105" rx="7" ry="5" fill="#FFFFFF" stroke="#3D312A" stroke-width="2.2"/>
+            <circle cx="93" cy="105" r="2.8" fill="#3D312A"/>
+            <ellipse cx="130" cy="105" rx="7" ry="5" fill="#FFFFFF" stroke="#3D312A" stroke-width="2.2"/>
+            <circle cx="133" cy="105" r="2.8" fill="#3D312A"/>
+            <ellipse cx="110" cy="116" rx="6" ry="4" fill="#3D312A"/>
+            <path d="M101 127 Q110 121 119 127" fill="none" stroke="#3D312A" stroke-width="2.8" stroke-linecap="round"/>
+            <!-- 漫画小气泡：酸死了 -->
+            <rect x="148" y="64" width="44" height="20" rx="7" fill="#FEF9C3" stroke="#3D312A" stroke-width="2"/>
+            <text x="170" y="77" text-anchor="middle" font-size="9.5" font-weight="900" fill="#65A30D">酸死了</text>
+            <!-- 晃动泪珠 -->
+            <path class="anim-tear" d="M138 110 C138 110 144 119 144 124 A6 6 0 1 1 132 124 C132 119 138 110 138 110 Z" fill="#60A5FA" stroke="#3D312A" stroke-width="2"/>
+            <!-- 手攥青柠檬 -->
+            <g transform="translate(88, 134)">
+              <path d="M0 16 A22 22 0 0 0 44 16 Z" fill="#A3E635" stroke="#3D312A" stroke-width="2.8" stroke-linejoin="round"/>
+              <path d="M5 16 A17 17 0 0 0 39 16 Z" fill="#ECFCCB"/>
+              <line x1="22" y1="16" x2="12" y2="28" stroke="#65A30D" stroke-width="2"/>
+              <line x1="22" y1="16" x2="22" y2="30" stroke="#65A30D" stroke-width="2"/>
+              <line x1="22" y1="16" x2="32" y2="28" stroke="#65A30D" stroke-width="2"/>
+            </g>
+            <circle cx="88" cy="154" r="9" fill="#94A3B8" stroke="#3D312A" stroke-width="2.6"/>
+            <circle cx="132" cy="154" r="9" fill="#94A3B8" stroke="#3D312A" stroke-width="2.6"/>
+          </svg>
+        `
+      },
+      MASK: {
+        code: 'MASK',
+        name: '国家级变脸大师',
+        coords: [2, 5, 2, 3, 4],
+        coreWeights: [1, 1.5, 1, 1, 1.5],
+        ssr: false,
+        tapeColor: '#6B9080',
+        rarity: '人群分布约 7.2% · 双面反差型珍藏样本',
+        quote: '“人前高冷礼貌营业，人后对着死党疯狂输出。”',
+        tags: ['#社交分区天花板', '#私聊框话痨本痨', '#慢热共情守护者'],
+        decayType: '玻璃密封罐型',
+        shelfLife: '外包装保质期仅 3 小时（社交电量耗尽即自动休眠）；拆封进入核心死党区后，十年不腐。',
+        storage: '严禁强行拉入大型陌生社交局，适合一对一私聊常温慢炖。',
+        spoilSign: '对你开始使用标点符号完整、客气礼貌的“标准客服体”。',
+        firstAid: [
+          '① 立刻停止群体邀约，改用单独私聊发一个沙雕表情包；',
+          '② 允许 ta 在高强度社交后失踪两天充电，不要追问“你怎么不理人”；',
+          '③ 分享一件只有你们懂的内部吐槽梗，一秒唤醒真实人格。'
+        ],
+        taboo: '严禁未经同意把与 ta 的私聊截图转发给外人，或强迫 ta 在聚会上表演才艺。',
+        ingredientLabels: [
+          { name: '内外圈层隔离墙', color: '#6B9080', key: 'B' },
+          { name: '私域共情含金量', color: '#D97757', key: 'D' },
+          { name: '独处充电自主权', color: '#8C6BB1', key: 'E' },
+          { name: '省电被动克制力', color: '#E9A84C', key: 'A' }
+        ],
+        monologues: [
+          {
+            scene: '场景：被拉进几十人的新工作/社团大群',
+            sent: '“大家好，请多关照。[微笑]”',
+            inner: '“已开启免打扰。让我截图发给死党吐槽一下这个群的奇葩群规。”'
+          },
+          {
+            scene: '场景：死党深夜发来受委屈的长语音',
+            sent: '“卧槽这也太离谱了吧！你等着我马上打语音给你！”',
+            inner: '“谁敢欺负我放在白名单里的人，今晚不睡也要陪你骂个痛快。”'
+          }
+        ],
+        sincereEssay: '外人总以为你高冷难接近，只有被你放进白名单的人才知道你有多话痨、多重感情。你之所以把社交圈划得这么清，是因为你的共情力太耗电了——你不想把能量浪费在无效社交上，而是把有限的温柔，全部留给了真正值得的人。',
+        manualSteps: [
+          '不要轻易把未报备的新朋友带进你们的二人聚会；',
+          '允许 ta 在社交过载后静音充电，需要情绪支持时 ta 永远在线。'
+        ],
+        soulmate: { code: 'TOUR', reason: '对方负责对外破冰挡酒、安排行程，完美保护你的社交电量。' },
+        nemesis: { code: 'ACCT', reason: '对方容易把你社交过载后的“关机充电”误判为关系变淡。' },
+        svg: `
+          <svg viewBox="0 0 220 220" class="w-full h-full die-cut-svg" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="110" cy="116" r="82" fill="#FFFFFF"/>
+            <!-- 礼帽西装企鹅 -->
+            <ellipse cx="102" cy="134" rx="44" ry="48" fill="#334155" stroke="#3D312A" stroke-width="3"/>
+            <ellipse cx="102" cy="140" rx="28" ry="38" fill="#FFFFFF"/>
+            <path d="M92 114 L102 120 L92 126 Z M112 114 L102 120 L112 126 Z" fill="#EF4444" stroke="#3D312A" stroke-width="2"/>
+            <rect x="78" y="34" width="48" height="28" rx="4" fill="#1E293B" stroke="#3D312A" stroke-width="2.8"/>
+            <rect x="66" y="58" width="72" height="8" rx="4" fill="#1E293B" stroke="#3D312A" stroke-width="2.8"/>
+            <rect x="78" y="52" width="48" height="6" fill="#EF4444"/>
+            <circle cx="88" cy="84" r="9" fill="#FFFFFF" stroke="#EAB308" stroke-width="2.5"/>
+            <circle cx="88" cy="84" r="3" fill="#3D312A"/>
+            <circle cx="114" cy="84" r="4" fill="#3D312A"/>
+            <path d="M94 96 L110 96 L102 106 Z" fill="#FACC15" stroke="#3D312A" stroke-width="2.2" stroke-linejoin="round"/>
+            <!-- 微笑猫咪纸板面具 -->
+            <g transform="translate(126, 62) rotate(8)">
+              <rect x="20" y="54" width="7" height="44" rx="3" fill="#D4A373" stroke="#3D312A" stroke-width="2.2"/>
+              <path d="M4 22 L0 2 L16 12 Q24 9 32 12 L48 2 L44 22 C48 36 42 54 24 54 C6 54 0 36 4 22 Z" fill="#FDBA74" stroke="#3D312A" stroke-width="2.8" stroke-linejoin="round"/>
+              <rect x="-2" y="12" width="16" height="7" transform="rotate(-30 -2 12)" fill="#A7F3D0" stroke="#3D312A" stroke-width="1.4"/>
+              <path d="M12 26 Q16 20 20 26" fill="none" stroke="#3D312A" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M28 26 Q32 20 36 26" fill="none" stroke="#3D312A" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M17 36 Q24 43 31 36" fill="none" stroke="#3D312A" stroke-width="2.4" stroke-linecap="round"/>
+            </g>
+            <!-- 背后疯狂打字的手机 -->
+            <rect x="44" y="138" width="46" height="32" rx="6" fill="#38BDF8" stroke="#3D312A" stroke-width="2.5"/>
+            <ellipse class="anim-shake" cx="60" cy="162" rx="8" ry="6" fill="#334155" stroke="#3D312A" stroke-width="2"/>
+            <ellipse class="anim-shake" cx="78" cy="160" rx="8" ry="6" fill="#334155" stroke="#3D312A" stroke-width="2"/>
+          </svg>
+        `
+      },
+      POKE: {
+        code: 'POKE',
+        name: '专治高冷电击棒',
+        coords: [5, 4, 2, 4, 1],
+        coreWeights: [1.5, 1, 1, 1, 1.5],
+        ssr: false,
+        tapeColor: '#D97757',
+        rarity: '人群分布约 6.1% · 永动破冰型高能样本',
+        quote: '“你越不回消息，我越要隔三差五把你戳醒。”',
+        tags: ['#选择性社牛天花板', '#冰山捂热专业户', '#高浓度分享欲'],
+        decayType: '恒温鲜奶型',
+        shelfLife: '自带强力保鲜剂，无视对方的已读不回，单方面续命能力极强；但长期单向输出耗尽热量后会突然过期。',
+        storage: '哪怕只回一个表情包或“哈哈”，就能立刻激活续杯。',
+        spoilSign: '分享欲突然断崖式下跌，聊天框里再也没有出现过你的沙雕链接。',
+        firstAid: [
+          '① 翻开 ta 之前发给你但你没回的十条消息，逐条挑两条回复；',
+          '② 主动发一张日常随手拍，告诉 ta“刚路过这里想起你了”；',
+          '③ 约一顿热闹的小吃或奶茶，让 ta 重新找回被接住的感觉。'
+        ],
+        taboo: '严禁长期已读不回且见面时冷漠敷衍，把 ta 的热情当成单向免费播客。',
+        ingredientLabels: [
+          { name: '高频破冰推进力', color: '#D97757', key: 'A' },
+          { name: '偏爱白名单浓度', color: '#E9A84C', key: 'B' },
+          { name: '情绪感染热力值', color: '#6B9080', key: 'D' },
+          { name: '无私投入融化度', color: '#8C6BB1', key: 'E' }
+        ],
+        monologues: [
+          {
+            scene: '场景：慢热朋友隔了两天才回一个“哈哈”',
+            sent: '“你终于出关啦！快看我昨天给你攒的五个离谱视频！”',
+            inner: '“太好了回我了，证明还活着，继续单方面投喂！”'
+          },
+          {
+            scene: '场景：在普通社交群里被艾特闲聊',
+            sent: '“收到，好的。”',
+            inner: '“懒得营业，我的废话只留给那两三个慢热怪。”'
+          }
+        ],
+        sincereEssay: '很多人羡慕你朋友多、性格热络，却没看见你其实是个“选择性社牛”。你只对自己真正喜欢的人高频输出，哪怕对方慢热像块冰，你也愿意一遍遍去捂热。只是别忘了，你的热情也很贵，偶尔也该歇一歇等别人向你走一步。',
+        manualSteps: [
+          '看到 ta 甩来的十条未读消息时，哪怕忙也顺手回个表情包；',
+          '别让这位选择性社牛的热情掉在地上，一点回应就能续杯一整月。'
+        ],
+        soulmate: { code: 'DOOR', reason: '你负责主动敲门破冰，对方提供清醒稳定的双向尊重，互补满分。' },
+        nemesis: { code: 'ZOMB', reason: '对方半年失联一次的频率，容易把你的主动热情彻底耗干。' },
+        svg: `
+          <svg viewBox="0 0 220 220" class="w-full h-full die-cut-svg" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="110" cy="116" r="82" fill="#FFFFFF"/>
+            <!-- 胖奶油蛙主体 -->
+            <circle cx="66" cy="76" r="13" fill="#FDE8E8" stroke="#3D312A" stroke-width="3"/>
+            <circle cx="106" cy="76" r="13" fill="#FDE8E8" stroke="#3D312A" stroke-width="3"/>
+            <circle cx="68" cy="76" r="4.5" fill="#3D312A"/>
+            <circle cx="108" cy="76" r="4.5" fill="#3D312A"/>
+            <ellipse cx="86" cy="114" rx="46" ry="42" fill="#FDE8E8" stroke="#3D312A" stroke-width="3"/>
+            <ellipse cx="62" cy="116" rx="6" ry="3.5" fill="#FB7185" opacity="0.7"/>
+            <ellipse cx="112" cy="116" rx="6" ry="3.5" fill="#FB7185" opacity="0.7"/>
+            <path d="M80 120 Q88 128 96 120" fill="none" stroke="#3D312A" stroke-width="2.8" stroke-linecap="round"/>
+            <!-- 星星仙女电击棒 -->
+            <line x1="118" y1="112" x2="148" y2="78" stroke="#D97706" stroke-width="4" stroke-linecap="round"/>
+            <polygon class="anim-zap" points="150,62 154,72 165,73 156,80 159,90 150,84 141,90 144,80 135,73 146,72" fill="#FACC15" stroke="#3D312A" stroke-width="2" stroke-linejoin="round"/>
+            <path class="anim-zap" d="M168 92 L160 104 L170 104 L163 116" fill="none" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+            <!-- 裹棉被的高冷小石头 -->
+            <g transform="translate(132, 114)">
+              <path d="M8 46 Q4 20 26 14 Q48 16 50 46 Z" fill="#94A3B8" stroke="#3D312A" stroke-width="2.8"/>
+              <path d="M4 34 Q28 26 52 34 L50 52 Q28 56 6 52 Z" fill="#BAE6FD" stroke="#3D312A" stroke-width="2.5"/>
+              <circle cx="22" cy="26" r="2.2" fill="#3D312A"/>
+              <circle cx="34" cy="26" r="2.2" fill="#3D312A"/>
+              <line x1="25" y1="31" x2="31" y2="31" stroke="#3D312A" stroke-width="2"/>
+            </g>
+          </svg>
+        `
+      },
+      DUCK: {
+        code: 'DUCK',
+        name: '嘴硬王者死鸭子',
+        coords: [2, 4, 4, 2, 3],
+        coreWeights: [1, 1, 1.5, 1.5, 1],
+        ssr: false,
+        tapeColor: '#E9A84C',
+        rarity: '人群分布约 8.5% · 傲娇反差型经典样本',
+        quote: '“嘴上永远说无所谓，其实心里早就等好了台阶。”',
+        tags: ['#口是心非冠军', '#自带三层红地毯台阶', '#锁屏犹豫十秒选手'],
+        decayType: '玻璃密封罐型',
+        shelfLife: '表面标明“随时过期”，实则内置超长待机；只要对方递一个台阶，过期十年的友情也能当场重启。',
+        storage: '忌硬碰硬讲大道理，宜搭配“沙雕表情包”与“装傻式求和”室温保存。',
+        spoilSign: '吵架或冷战后不再放狠话，而是彻底安静下来、连吐槽都懒得开口。',
+        firstAid: [
+          '① 严禁翻旧账讨论“到底是谁先冷战的”；',
+          '② 假装无事发生，直接甩一个沙雕视频或问“晚上吃不吃火锅”；',
+          '③ 只要 ta 回复了哪怕一个表情包，警报即刻解除。'
+        ],
+        taboo: '严禁在 ta 傲娇说“随便你、都行”时真的转身就走、完全不哄。',
+        ingredientLabels: [
+          { name: '死要面子傲娇因子', color: '#D97757', key: 'C' },
+          { name: '被动等待台阶值', color: '#E9A84C', key: 'A' },
+          { name: '嘴硬心软反差度', color: '#6B9080', key: 'B' },
+          { name: '自我保护克制力', color: '#8C6BB1', key: 'E' }
+        ],
+        monologues: [
+          {
+            scene: '场景：发现聊天记录最后一句又是自己发的',
+            sent: '（已锁屏，未发送任何消息）',
+            inner: '“上次就是我先找的 ta，这次我说什么也不会先开口……怎么还不发消息啊？”'
+          },
+          {
+            scene: '场景：冷战三天后朋友发来一张沙雕表情包',
+            sent: '“？有病吧哈哈哈哈”',
+            inner: '“太好了终于给台阶了，本鸭宣布正式原谅你了。”'
+          }
+        ],
+        sincereEssay: '你并不是真的不在乎，恰恰相反，你太在乎面子和对等感了。每次明明很想找对方说话，手指悬在键盘上半天，最后还是因为“怕显得自己太主动”而默默锁屏。其实真正懂你的朋友早就看穿了你的口是心非，他们只是在等你松一口气。',
+        manualSteps: [
+          '看行动别听嘴，ta 嘴上越说“麻烦死了”，帮起忙来比谁都快；',
+          '闹别扭时直接递个沙雕视频当台阶，关系一秒复原。'
+        ],
+        soulmate: { code: 'GUNS', reason: '一个嘴毒、一个嘴硬，互损互怼从不往心里去，越吵越铁。' },
+        nemesis: { code: 'DONK', reason: '两个都不肯先低头服软，一场小误会能冷战到下个世纪。' },
+        svg: `
+          <svg viewBox="0 0 220 220" class="w-full h-full die-cut-svg" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="110" cy="116" r="82" fill="#FFFFFF"/>
+            <!-- 三层红地毯小台阶 -->
+            <g transform="translate(52, 160)">
+              <rect x="0" y="18" width="116" height="11" rx="3" fill="#DC2626" stroke="#3D312A" stroke-width="2.4"/>
+              <rect x="16" y="9" width="84" height="11" rx="3" fill="#EF4444" stroke="#3D312A" stroke-width="2.4"/>
+              <rect x="32" y="0" width="52" height="11" rx="3" fill="#F87171" stroke="#3D312A" stroke-width="2.4"/>
+            </g>
+            <!-- 倔强白鸭 -->
+            <path d="M98 148 L98 160 M122 148 L122 160" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="112" cy="130" rx="32" ry="24" fill="#FFFFFF" stroke="#3D312A" stroke-width="3"/>
+            <path d="M100 116 L96 74 C96 58 124 58 124 76 L124 116" fill="#FFFFFF" stroke="#3D312A" stroke-width="3"/>
+            <path d="M104 72 L114 76" stroke="#3D312A" stroke-width="2.8" stroke-linecap="round"/>
+            <circle cx="109" cy="80" r="3.2" fill="#3D312A"/>
+            <ellipse cx="116" cy="87" rx="5" ry="3" fill="#FCA5A5" opacity="0.8"/>
+            <path d="M98 84 L62 80 C56 80 56 90 64 91 L98 92 Z" fill="#FACC15" stroke="#3D312A" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M98 92 L66 92 C60 92 60 99 68 99 L98 98 Z" fill="#EAB308" stroke="#3D312A" stroke-width="2.6" stroke-linejoin="round"/>
+            <!-- 举牌：我才不在乎 -->
+            <g transform="translate(136, 74) rotate(8)">
+              <rect x="21" y="40" width="5" height="44" rx="2" fill="#B08968" stroke="#3D312A" stroke-width="2"/>
+              <rect x="0" y="0" width="48" height="40" rx="7" fill="#FEF3C7" stroke="#3D312A" stroke-width="2.5"/>
+              <text x="24" y="17" text-anchor="middle" font-size="9" font-weight="900" fill="#3D312A">我才不</text>
+              <text x="24" y="31" text-anchor="middle" font-size="9" font-weight="900" fill="#D97757">在乎呢!</text>
+            </g>
+          </svg>
+        `
+      },
+      ACCT: {
+        code: 'ACCT',
+        name: '友情财务总监',
+        coords: [4, 2, 5, 5, 3],
+        coreWeights: [1, 1, 1.5, 1.5, 1],
+        softGuardC: 3.5,
+        ssr: false,
+        tapeColor: '#6B9080',
+        rarity: '人群分布约 6.9% · 高敏深情型精算样本',
+        quote: '“我可以为你两肋插刀，但你不能把我当成理所当然。”',
+        tags: ['#高精度感情算盘', '#双向奔赴执念者', '#付出感极强'],
+        decayType: '恒温鲜奶型',
+        shelfLife: '双向奔赴时恒温长青；若长期处于“我走了九十九步、你连一步都不迈”的失衡状态，会在无数次深夜复盘后悄然过期。',
+        storage: '需保持“有来有往”的互动频率，忌长期敷衍与单向索取。',
+        spoilSign: '停止主动分享日常、不再追问细节，心里默默把你从“核心合伙人”降级为“普通熟人”。',
+        firstAid: [
+          '① 主动发起一次高质量邀约，用具体行动证明“我有把你放在心上”；',
+          '② 坦诚肯定 ta 之前的付出，别用“咱俩谁跟谁”敷衍过去；',
+          '③ 保持稳定的回应节奏，让 ta 看到你的双向奔赴。'
+        ],
+        taboo: '严禁长期理所当然地享受 ta 的照顾却从不回馈，或多次敷衍回复 ta 的认真分享。',
+        ingredientLabels: [
+          { name: '情感对等敏感度', color: '#D97757', key: 'C' },
+          { name: '掏心掏肺共情力', color: '#E9A84C', key: 'D' },
+          { name: '主动奔赴行动力', color: '#6B9080', key: 'A' },
+          { name: '底线原则清晰度', color: '#8C6BB1', key: 'E' }
+        ],
+        monologues: [
+          {
+            scene: '场景：精心挑了半个月生日礼物，对方只回一句“谢谢”',
+            sent: '“不客气呀，你喜欢就好！[开心]”',
+            inner: '“其实我挑了好久……算了，下次我也按普通朋友的标准准备吧。”'
+          },
+          {
+            scene: '场景：发现自己连续三次主动约饭',
+            sent: '“最近我也挺忙的，等你有空再约吧。”',
+            inner: '“只要你主动迈出一步，我立刻就能跑完剩下的九十九步。”'
+          }
+        ],
+        sincereEssay: '别人总误以为你爱计较，其实你心里那本账，算的从来不是几块钱或几顿饭，而是“我给你的偏爱，你到底有没有放在心上”。你每次都是掏心掏肺地对人好，正因为给得太满，所以才格外怕受委屈。',
+        manualSteps: [
+          '收到 ta 的好意时明确表达感谢和回馈，别用客套一笔带过；',
+          '只要你给 ta 一分真诚回应，ta 能还你十分滚烫真心。'
+        ],
+        soulmate: { code: 'PUSA', reason: '对方共情力满格，能全心全意接住你的每一份细腻与用心。' },
+        nemesis: { code: 'ZOMB', reason: '对方半年不回消息的失联节奏，会让你的友情账本严重透支。' },
+        svg: `
+          <svg viewBox="0 0 220 220" class="w-full h-full die-cut-svg" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="110" cy="116" r="82" fill="#FFFFFF"/>
+            <!-- 戴眼镜深情绿蛙 -->
+            <ellipse cx="110" cy="152" rx="44" ry="34" fill="#3B82F6" stroke="#3D312A" stroke-width="3"/>
+            <ellipse cx="110" cy="96" rx="44" ry="36" fill="#65A30D" stroke="#3D312A" stroke-width="3"/>
+            <circle cx="90" cy="68" r="16" fill="#65A30D" stroke="#3D312A" stroke-width="3"/>
+            <circle cx="130" cy="68" r="16" fill="#65A30D" stroke="#3D312A" stroke-width="3"/>
+            <circle cx="90" cy="70" r="12" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+            <circle cx="130" cy="70" r="12" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+            <line x1="102" y1="70" x2="118" y2="70" stroke="#1E293B" stroke-width="3.5"/>
+            <circle cx="92" cy="70" r="4.5" fill="#3D312A"/>
+            <circle cx="128" cy="70" r="4.5" fill="#3D312A"/>
+            <path d="M84 108 Q110 100 136 108 Q110 116 84 108 Z" fill="#D97706" stroke="#3D312A" stroke-width="2.5"/>
+            <!-- 左侧木算盘 -->
+            <g transform="translate(36, 124) rotate(-8)">
+              <rect x="0" y="0" width="52" height="44" rx="5" fill="#B45309" stroke="#3D312A" stroke-width="2.6"/>
+              <rect x="5" y="5" width="42" height="34" fill="#FEF3C7"/>
+              <line x1="5" y1="16" x2="47" y2="16" stroke="#3D312A" stroke-width="2"/>
+              <line x1="5" y1="28" x2="47" y2="28" stroke="#3D312A" stroke-width="2"/>
+              <circle cx="14" cy="16" r="4" fill="#78350F"/>
+              <circle cx="28" cy="16" r="4" fill="#78350F"/>
+              <circle cx="22" cy="28" r="4" fill="#78350F"/>
+              <circle cx="38" cy="28" r="4" fill="#78350F"/>
+            </g>
+            <!-- 右侧超长明细小票 -->
+            <g transform="translate(130, 114) rotate(6)">
+              <path d="M0 0 L52 0 L52 72 L45 67 L39 72 L32 67 L26 72 L19 67 L13 72 L6 67 L0 72 Z" fill="#FFFFFF" stroke="#3D312A" stroke-width="2.5" stroke-linejoin="round"/>
+              <text x="26" y="15" text-anchor="middle" font-size="8" font-weight="900" fill="#3D312A">友情明细账</text>
+              <line x1="6" y1="20" x2="46" y2="20" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="2 2"/>
+              <text x="6" y="33" font-size="7.5" font-weight="700" fill="#DC2626">已读未回 3h</text>
+              <text x="6" y="45" font-size="7.5" font-weight="700" fill="#3D312A">主动破冰 x2</text>
+              <text x="6" y="57" font-size="7.5" font-weight="700" fill="#D97706">差额: -15分</text>
+            </g>
+          </svg>
+        `
+      },
+      DOOR: {
+        code: 'DOOR',
+        name: '礼貌防盗门',
+        coords: [2, 4, 1, 2, 5],
+        coreWeights: [1, 1, 1.5, 1, 1.5],
+        ssr: false,
+        tapeColor: '#8C6BB1',
+        rarity: '人群分布约 5.4% · 清醒边界型稀缺样本',
+        quote: '“尊重彼此的清静，是我能给这段友情最大的体面。”',
+        tags: ['#边界感天花板', '#零内耗清醒派', '#提前三天预约制'],
+        decayType: '真空冻干型',
+        shelfLife: '低温冷藏型长效保鲜——不粘腻、不索取、不越界，哪怕半年不联系也不会变质发酸。',
+        storage: '保持安全距离，尊重其作息与独处时间，忌夺命连环 call 与情绪绑架。',
+        spoilSign: '礼貌微笑的弧度越来越标准，回复速度越来越慢，但你挑不出任何礼节上的毛病。',
+        firstAid: [
+          '① 如果不小心越界打扰了 ta，坦诚说一句“不好意思打扰你休息了”；',
+          '② 给足一两周的安静空间，不要连续追问“你是不是生气了”；',
+          '③ 下次约见面提前两三天预约，尊重彼此的日程安排。'
+        ],
+        taboo: '严禁未经允许翻看 ta 的手机相册、打探隐私，或临时放鸽子打乱 ta 的计划。',
+        ingredientLabels: [
+          { name: '钢铁边界自主权', color: '#8C6BB1', key: 'E' },
+          { name: '社交圈层安全门', color: '#6B9080', key: 'B' },
+          { name: '零内耗省电模式', color: '#E9A84C', key: 'A' },
+          { name: '不翻旧账松弛度', color: '#D97757', key: 'C' }
+        ],
+        monologues: [
+          {
+            scene: '场景：凌晨一点收到好友非紧急的长语音',
+            sent: '“刚看到，明天睡醒第一时间回你哦，晚安~”',
+            inner: '“天塌不下来就明天再说，保护好睡眠明天才能清醒帮你出主意。”'
+          },
+          {
+            scene: '场景：朋友递手机给你看照片',
+            sent: '（看完立刻锁屏递回去）',
+            inner: '“绝不往左滑哪怕一张，这是成年人最基本的社交礼仪。”'
+          }
+        ],
+        sincereEssay: '你看起来像一扇关得很严实的防盗门，其实门后藏着最清醒的温柔。你不喜欢用“天天黏在一起”来证明感情，也不愿轻易给别人添麻烦。对你而言，最好的友情不是互相捆绑，而是各自在自己的生活里站稳，需要时彼此伸手。',
+        manualSteps: [
+          '约见面提前打招呼，不搞突然袭击或临时放鸽子；',
+          '尊重 ta 的边界，你会收获一位关键时刻最冷静靠谱的挚友。'
+        ],
+        soulmate: { code: 'GPT', reason: '同样尊重边界、沟通高效无内耗，堪称成年人友情典范。' },
+        nemesis: { code: 'ACCT', reason: '高频查岗和情感捆绑会让你本能地把防盗门反锁三道。' },
+        svg: `
+          <svg viewBox="0 0 220 220" class="w-full h-full die-cut-svg" xmlns="http://www.w3.org/2000/svg">
+            <rect x="52" y="22" width="116" height="176" rx="14" fill="#FFFFFF"/>
+            <!-- 钢灰防盗门 -->
+            <rect x="60" y="30" width="100" height="160" rx="8" fill="#CBD5E1" stroke="#3D312A" stroke-width="3.2"/>
+            <rect x="70" y="40" width="80" height="62" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="2"/>
+            <rect x="70" y="114" width="80" height="66" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="2"/>
+            <!-- 猫眼眨眼 -->
+            <circle cx="110" cy="60" r="13" fill="#475569" stroke="#3D312A" stroke-width="2.8"/>
+            <circle cx="110" cy="60" r="9" fill="#FEF9C3"/>
+            <g class="anim-blink">
+              <circle cx="110" cy="60" r="4.5" fill="#3D312A"/>
+              <circle cx="111.5" cy="58.5" r="1.5" fill="#FFFFFF"/>
+            </g>
+            <!-- 英文预约挂牌 -->
+            <g transform="translate(80, 78) rotate(-4)">
+              <line x1="30" y1="-8" x2="14" y2="4" stroke="#3D312A" stroke-width="1.8"/>
+              <line x1="30" y1="-8" x2="46" y2="4" stroke="#3D312A" stroke-width="1.8"/>
+              <rect x="0" y="2" width="60" height="22" rx="5" fill="#FEE2E2" stroke="#3D312A" stroke-width="2.2"/>
+              <text x="30" y="15" text-anchor="middle" font-size="7.5" font-weight="900" fill="#B91C1C">appointment</text>
+            </g>
+            <!-- 门底猫爪递热茶 -->
+            <rect x="78" y="148" width="64" height="12" rx="4" fill="#334155"/>
+            <path d="M104 154 L126 154 C132 154 134 164 126 166 L104 166 Z" fill="#FDBA74" stroke="#3D312A" stroke-width="2.2"/>
+            <path d="M124 144 H146 L143 162 H127 Z" fill="#FEF08A" stroke="#3D312A" stroke-width="2.4" stroke-linejoin="round"/>
+            <path class="anim-steam" d="M131 138 Q128 132 132 126" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+            <path class="anim-steam-delay" d="M139 138 Q142 132 138 126" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        `
+      },
+      DONK: {
+        code: 'DONK',
+        name: '死要面子倔强驴',
+        coords: [2, 4, 3, 1, 4],
+        coreWeights: [1, 1, 1, 1.5, 1.5],
+        ssr: false,
+        tapeColor: '#D97757',
+        rarity: '人群分布约 6.3% · 硬核独立型珍贵样本',
+        quote: '“天大的委屈自己扛，认定的事十头牛也拉不回。”',
+        tags: ['#报喜不报忧代表', '#拒绝被强行说教', '#独立硬扛选手'],
+        decayType: '真空冻干型',
+        shelfLife: '抗压耐储存型，不靠频繁联络维持新鲜度；唯独对“居高临下的说教”和“强行替我做决定”零容忍。',
+        storage: '尊重其独立判断，遇事给建议不给指令，允许其关门自我消化。',
+        spoilSign: '彻底停止向你透露任何近况，连最基本的客套近况都一笔带过。',
+        firstAid: [
+          '① 绝对不要说“我早就告诉过你别这么干”；',
+          '② 递上一杯热饮或点一份外卖，只说“需要搭把手随时喊我”；',
+          '③ 把决定权完全交还给 ta，尊重 ta 的选择。'
+        ],
+        taboo: '严禁当众戳穿 ta 的狼狈，或以“为你好”的名义强行替 ta 做决定。',
+        ingredientLabels: [
+          { name: '独立抗压自主魂', color: '#8C6BB1', key: 'E' },
+          { name: '纯理性消化能力', color: '#6B9080', key: 'D' },
+          { name: '不欠人情倔强值', color: '#D97757', key: 'C' },
+          { name: '克制沉默保护壳', color: '#E9A84C', key: 'B' }
+        ],
+        monologues: [
+          {
+            scene: '场景：自己遭遇重大挫折、心态快崩了',
+            sent: '（发了一条日常风景朋友圈，闭口不提烦心事）',
+            inner: '“哭诉解决不了任何问题，等我自己把坑填平了再当笑话讲给你们听。”'
+          },
+          {
+            scene: '场景：朋友在旁边反复劝阻你的决定',
+            sent: '“嗯我知道风险，我自己选的路我自己扛。”',
+            inner: '“别再说教了，认定的事十头牛也拉不回来。”'
+          }
+        ],
+        sincereEssay: '你是那种天塌下来也要自己先扛住、等风平浪静了才轻描淡写提一句的人。你不是不需要朋友，只是骨子里太骄傲，害怕自己的脆弱变成别人的负担。如果有人能看穿你的硬撑，悄悄递上一杯热饮而不戳破，那个人大概能走进你心里一辈子。',
+        manualSteps: [
+          '遇到麻烦时只说“决定好了就去做，需要帮忙随时喊我”；',
+          '尊重 ta 的独立边界，不按头替 ta 做人生选择。'
+        ],
+        soulmate: { code: 'GPT', reason: '只提供客观风险分析，绝不情绪绑架或干涉你的最终决定。' },
+        nemesis: { code: 'DUCK', reason: '两头倔脾气凑在一起，谁也不肯先服软，冷战堪称史诗级。' },
+        svg: `
+          <svg viewBox="0 0 220 220" class="w-full h-full die-cut-svg" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="110" cy="118" r="82" fill="#FFFFFF"/>
+            <!-- 巨石：天大委屈 -->
+            <g transform="translate(86, 44)">
+              <path d="M14 54 L6 30 L24 10 L58 8 L78 26 L72 54 Z" fill="#78716C" stroke="#3D312A" stroke-width="3" stroke-linejoin="round"/>
+              <text x="42" y="30" text-anchor="middle" font-size="10" font-weight="900" fill="#FFFFFF">天大的</text>
+              <text x="42" y="43" text-anchor="middle" font-size="10" font-weight="900" fill="#FEF08A">委屈</text>
+            </g>
+            <!-- 打颤四条腿 -->
+            <g class="anim-wobble">
+              <line x1="96" y1="146" x2="90" y2="180" stroke="#3D312A" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="110" y1="146" x2="108" y2="180" stroke="#3D312A" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="138" y1="146" x2="134" y2="180" stroke="#3D312A" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="152" y1="146" x2="156" y2="180" stroke="#3D312A" stroke-width="3.5" stroke-linecap="round"/>
+            </g>
+            <!-- 倔强小棕牛/驴身体与头 -->
+            <rect x="86" y="110" width="76" height="40" rx="18" fill="#92400E" stroke="#3D312A" stroke-width="3"/>
+            <path d="M62 66 Q50 52 58 42" fill="none" stroke="#FEF3C7" stroke-width="4" stroke-linecap="round"/>
+            <path d="M84 62 Q94 48 86 38" fill="none" stroke="#FEF3C7" stroke-width="4" stroke-linecap="round"/>
+            <rect x="44" y="70" width="52" height="44" rx="18" transform="rotate(-12 44 70)" fill="#B45309" stroke="#3D312A" stroke-width="3"/>
+            <!-- 纸皇冠 -->
+            <path d="M58 56 L62 42 L70 50 L78 40 L84 54 Z" fill="#FACC15" stroke="#3D312A" stroke-width="2.2" stroke-linejoin="round"/>
+            <circle cx="54" cy="84" r="2.8" fill="#3D312A"/>
+            <circle cx="64" cy="82" r="2.8" fill="#3D312A"/>
+            <path d="M74 80 L84 78" stroke="#3D312A" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M56 98 Q68 106 78 96" fill="none" stroke="#3D312A" stroke-width="2.8" stroke-linecap="round"/>
+            <rect x="34" y="122" width="52" height="20" rx="6" fill="#FEF3C7" stroke="#3D312A" stroke-width="2"/>
+            <text x="60" y="135" text-anchor="middle" font-size="9.5" font-weight="900" fill="#B45309">问题不大!</text>
+          </svg>
+        `
+      },
+      GPT: {
+        code: 'GPT',
+        name: '赛博情感客服',
+        coords: [3, 2, 1, 1, 4],
+        coreWeights: [1, 1, 1.5, 1.5, 1],
+        ssr: false,
+        tapeColor: '#6B9080',
+        rarity: '人群分布约 7.6% · 冷静兜底型智囊样本',
+        quote: '“先别哭，来，我们把问题拆成一二三步解决。”',
+        tags: ['#危机公关天花板', '#一二三步拆解狂', '#不记仇清醒派'],
+        decayType: '真空冻干型',
+        shelfLife: '稳定恒温型，永不轻易过期。不因小事翻脸，不搞情绪内耗，随时待机提供清晰可靠的陪伴。',
+        storage: '适合坦诚直白的沟通方式，忌拐弯抹角让人猜心思。',
+        spoilSign: '面对你的问题不再给出具体分析，只回复“嗯嗯、挺好的、你自己决定吧”。',
+        firstAid: [
+          '① 有什么误会直接摆到桌面上坦诚沟通，不要让 ta 猜；',
+          '② 感谢 ta 之前给过的实用建议，让 ta 感受到自己的理智被珍视；',
+          '③ 约一顿轻松的便饭，聊聊近况即可恢复出厂设置。'
+        ],
+        taboo: '严禁明知故犯反复踩同一个坑后又深夜哭诉，消耗 ta 的理性耐心。',
+        ingredientLabels: [
+          { name: '绝对冷静理性值', color: '#6B9080', key: 'D' },
+          { name: '清晰界限自主力', color: '#8C6BB1', key: 'E' },
+          { name: '零账本豁达指数', color: '#E9A84C', key: 'C' },
+          { name: '高效响应行动力', color: '#D97757', key: 'A' }
+        ],
+        monologues: [
+          {
+            scene: '场景：凌晨一点朋友哭诉被奇葩同事坑了',
+            sent: '“先喝口水别哭，第一步先保留聊天记录，第二步……”',
+            inner: '“哭解决不了问题，我必须赶紧帮 ta 把损失降到最低。”'
+          },
+          {
+            scene: '场景：朋友问你新买的奇葩衣服好不好看',
+            sent: '“版型还行，但这个颜色不太衬你，性价比一般。”',
+            inner: '“真朋友就该说实话，总比花冤枉钱强。”'
+          }
+        ],
+        sincereEssay: '大家总觉得你理智得像个没有感情的 AI，遇到哭诉只会列“1、2、3”解决方案。但只有你自己知道，你之所以拼命帮朋友分析利弊，是因为你太想帮对方把眼前的坑填平——帮你解决问题，就是你最高级别的共情方式。',
+        manualSteps: [
+          '倾诉前可以直接说明“今天只想吐槽不想听建议”，ta 会立刻静音陪伴；',
+          '真正遇到现实难题时，找这位全朋友圈最靠谱的军师准没错。'
+        ],
+        soulmate: { code: 'PUSA', reason: '一个负责温柔情绪安抚，一个负责解决实际麻烦，完美闭环。' },
+        nemesis: { code: 'SOUR', reason: '你的纯理性客观分析，容易被高敏感的对方误读为不够偏爱。' },
+        svg: `
+          <svg viewBox="0 0 220 220" class="w-full h-full die-cut-svg" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="110" cy="116" r="82" fill="#FFFFFF"/>
+            <line x1="110" y1="30" x2="110" y2="52" stroke="#3D312A" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="110" cy="27" r="5" fill="#38BDF8" stroke="#3D312A" stroke-width="2.5"/>
+            <path d="M62 56 L56 32 L82 48 Z" fill="#F5EBE0" stroke="#3D312A" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M158 56 L164 32 L138 48 Z" fill="#F5EBE0" stroke="#3D312A" stroke-width="3" stroke-linejoin="round"/>
+            <rect x="52" y="48" width="116" height="96" rx="16" fill="#F5EBE0" stroke="#3D312A" stroke-width="3.2"/>
+            <rect x="64" y="60" width="92" height="68" rx="8" fill="#1E293B" stroke="#3D312A" stroke-width="2.5"/>
+            <text x="72" y="77" font-size="10" font-weight="900" fill="#4ADE80">&gt; 情绪已拦截</text>
+            <text x="72" y="94" font-size="10.5" font-weight="900" fill="#FACC15">1. 先别哭</text>
+            <text x="72" y="111" font-size="10.5" font-weight="900" fill="#38BDF8">2. 对策已生成</text>
+            <rect class="anim-zap" x="138" y="102" width="6" height="10" fill="#38BDF8"/>
+            <path d="M84 144 L76 164 L144 164 L136 144 Z" fill="#D6CCC2" stroke="#3D312A" stroke-width="3" stroke-linejoin="round"/>
+            <rect x="66" y="164" width="88" height="12" rx="5" fill="#EDE0D4" stroke="#3D312A" stroke-width="2.8"/>
+            <path d="M52 108 L34 122 L46 134" fill="none" stroke="#3D312A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M168 108 L186 118 L178 132" fill="none" stroke="#3D312A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="166" y="122" width="18" height="22" rx="4" fill="#92400E" stroke="#3D312A" stroke-width="2.2"/>
+            <path class="anim-steam" d="M175 117 Q172 111 176 106" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        `
+      },
+      PUSA: {
+        code: 'PUSA',
+        name: '渡人不渡己活菩萨',
+        coords: [3, 3, 2, 5, 1],
+        coreWeights: [1, 1, 1, 1.5, 1.5],
+        ssr: false,
+        tapeColor: '#E9A84C',
+        rarity: '人群分布约 7.8% · 温柔托底型治愈样本',
+        quote: '“永远在给别人当树洞，却忘了自己也需要休息。”',
+        tags: ['#深夜树洞值班员', '#共情力满格选手', '#容易委屈自己'],
+        decayType: '恒温鲜奶型',
+        shelfLife: '超长奉献型，对朋友的包容度近乎无限；但长期只输出情绪价值却得不到半点反哺，会因为自身耗尽而静默关机。',
+        storage: '急需被反向关心与照顾，忌将其当成免费的情绪垃圾桶。',
+        spoilSign: '依然会温柔地安慰你，但再也不提自己最近过得怎么样。',
+        firstAid: [
+          '① 停止倾倒负面情绪，反过来问一句“你最近是不是也很累”；',
+          '② 主动帮 ta 安排好所有聚会细节，让 ta 彻底当一次甩手掌柜；',
+          '③ 给 ta 一个真诚的拥抱或小礼物，告诉 ta“你不用总是那么懂事”。'
+        ],
+        taboo: '严禁把 ta 的善良当成无限透支的情绪回收站，只索取从不关心 ta 的近况。',
+        ingredientLabels: [
+          { name: '满格共情治愈力', color: '#D97757', key: 'D' },
+          { name: '自我牺牲融合度', color: '#8C6BB1', key: 'E' },
+          { name: '温柔包容弹性值', color: '#6B9080', key: 'C' },
+          { name: '随时在场守护欲', color: '#E9A84C', key: 'A' }
+        ],
+        monologues: [
+          {
+            scene: '场景：自己加班到崩溃，朋友突然发消息哭诉',
+            sent: '“我在呢，你慢慢说，随时都可以打给我。”',
+            inner: '“我的事明天再说吧，ta 现在听起来比我更需要陪伴。”'
+          },
+          {
+            scene: '场景：自己委屈得想哭，打开微信列表却又关上',
+            sent: '（发了一条岁月静好的日常动态）',
+            inner: '“算了，大家平时都挺累的，别给朋友添负面情绪了。”'
+          }
+        ],
+        sincereEssay: '凌晨一点困得睁不开眼还在回消息的人是你，自己委屈得要命却怕影响别人心情而闭口不谈的也是你。你总在当所有人的情绪树洞，可树洞装满了雨水也是会沉的——请一定记得，你也有权利对朋友说一句“我今天有点累”。',
+        manualSteps: [
+          '别只顾着向 ta 倒苦水，偶尔也主动问一句“你最近是不是也有烦心事”；',
+          '让这位总帮别人撑伞的人，也能躲进你的屋檐下歇一歇。'
+        ],
+        soulmate: { code: 'TOUR', reason: '对方把一切细节安排妥当，让你不用再操心照顾任何人。' },
+        nemesis: { code: 'DOOR', reason: '对方过于客气疏离的边界感，会让你觉得自己不被信任。' },
+        svg: `
+          <svg viewBox="0 0 220 220" class="w-full h-full die-cut-svg" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="110" cy="116" r="82" fill="#FFFFFF"/>
+            <!-- 圣洁金光圈 -->
+            <ellipse cx="78" cy="40" rx="22" ry="6" fill="none" stroke="#F59E0B" stroke-width="3.5"/>
+            <!-- 暴雨中的绿蛙 -->
+            <ellipse cx="78" cy="146" rx="38" ry="30" fill="#3B82F6" stroke="#3D312A" stroke-width="3"/>
+            <ellipse cx="78" cy="96" rx="38" ry="30" fill="#65A30D" stroke="#3D312A" stroke-width="3"/>
+            <circle cx="62" cy="72" r="13" fill="#65A30D" stroke="#3D312A" stroke-width="3"/>
+            <circle cx="94" cy="72" r="13" fill="#65A30D" stroke="#3D312A" stroke-width="3"/>
+            <circle cx="62" cy="73" r="8" fill="#FFFFFF" stroke="#3D312A" stroke-width="2"/>
+            <circle cx="94" cy="73" r="8" fill="#FFFFFF" stroke="#3D312A" stroke-width="2"/>
+            <circle cx="62" cy="74" r="3.5" fill="#3D312A"/>
+            <circle cx="94" cy="74" r="3.5" fill="#3D312A"/>
+            <path d="M55 83 Q62 87 69 83" fill="none" stroke="#475569" stroke-width="2"/>
+            <path d="M87 83 Q94 87 101 83" fill="none" stroke="#475569" stroke-width="2"/>
+            <path class="anim-tear" d="M52 78 C52 78 48 86 48 90 A4 4 0 1 0 56 90 C56 86 52 78 52 78 Z" fill="#60A5FA"/>
+            <path d="M62 108 Q78 102 94 108" fill="none" stroke="#3D312A" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- 向日葵大伞护住小草 -->
+            <g transform="translate(106, 62)">
+              <path d="M44 26 L44 96 Q44 102 38 102" fill="none" stroke="#78350F" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M6 34 C14 4, 74 4, 82 34 Z" fill="#FACC15" stroke="#3D312A" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="44" cy="18" r="8" fill="#D97706"/>
+            </g>
+            <g transform="translate(148, 134)">
+              <path d="M16 36 L16 14" stroke="#16A34A" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M16 20 Q2 10 4 24 Q12 26 16 20 Z" fill="#4ADE80" stroke="#3D312A" stroke-width="2"/>
+              <path d="M16 18 Q30 8 28 22 Q20 24 16 18 Z" fill="#4ADE80" stroke="#3D312A" stroke-width="2"/>
+              <ellipse cx="16" cy="38" rx="14" ry="5" fill="#A3E635" stroke="#3D312A" stroke-width="2"/>
+            </g>
+          </svg>
+        `
+      },
+      ZOMB: {
+        code: 'ZOMB',
+        name: '朋友圈诈尸冠军',
+        coords: [1, 1, 1, 3, 3],
+        coreWeights: [1.5, 1, 1.5, 1, 1],
+        ssr: false,
+        tapeColor: '#6B9080',
+        rarity: '人群分布约 8.9% · 跨时空冻龄型自由样本',
+        quote: '“半年不联系也毫不知情，一见面仿佛昨天刚聊过。”',
+        tags: ['#时间感彻底失灵', '#见面一秒无缝衔接', '#未读消息收藏家'],
+        decayType: '真空冻干型',
+        shelfLife: '打破时间限制的真空冻干型——半年不聊不等于疏远，两年不见照样无缝衔接，仿佛昨天刚一起喝过奶茶。',
+        storage: '忌用“回消息速度”和“联系频率”考核其真心，适合随缘约饭。',
+        spoilSign: '并不是忘了你，只是真没看手机；只有当彻底失去共同话题且见面尴尬时才会自然褪色。',
+        firstAid: [
+          '① 完全不需要“急救”，因为你们的友情根本没过期；',
+          '② 跳过“最近好吗”，直接发餐厅定位问“周六晚六点吃不吃”；',
+          '③ 见面后直接开聊，零尴尬无缝续接。'
+        ],
+        taboo: '严禁夺命连环催回复，或用“你是不是把我忘了”进行道德审判。',
+        ingredientLabels: [
+          { name: '跨时空冻龄松弛度', color: '#6B9080', key: 'C' },
+          { name: '内外无差别随和感', color: '#E9A84C', key: 'B' },
+          { name: '极低社交耗电量', color: '#8C6BB1', key: 'A' },
+          { name: '见面秒熟温暖值', color: '#D97757', key: 'D' }
+        ],
+        monologues: [
+          {
+            scene: '场景：清理微信未读时发现朋友上周发的消息',
+            sent: '“哈喽！刚看到！那个事后来咋样啦？”',
+            inner: '“咦怎么已经是上周的消息了？算了直接接话茬吧，反正咱俩不讲究这个。”'
+          },
+          {
+            scene: '场景：两三年没联系的老友突然约周末吃饭',
+            sent: '“走起！发定位，我准时到！”',
+            inner: '“太好了又可以叙旧了，完全不用担心冷场。”'
+          }
+        ],
+        sincereEssay: '在这个消息秒回似乎成了礼貌的时代，你常常因为“忘了回微信”而感到一丝愧疚。但其实你的友情从来不靠屏幕上的小红点维系——你把所有老友都稳稳存放在心底的文件夹里，只要一见面，温度一秒就能还原。',
+        manualSteps: [
+          '有事直接发定位约时间，别铺垫十句“在吗、最近忙不忙”；',
+          '不以回复速度论感情，见面一秒就能无缝衔接。'
+        ],
+        soulmate: { code: 'FLAT', reason: '都不记账、都不计较回消息速度，相处起来零压力。' },
+        nemesis: { code: 'ACCT', reason: '你动辄失联半个月的频率，会让对方的友情账本每天都在扣分。' },
+        svg: `
+          <svg viewBox="0 0 220 220" class="w-full h-full die-cut-svg" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="110" cy="116" r="82" fill="#FFFFFF"/>
+            <!-- 惊讶猫蹦出纸箱 -->
+            <g class="anim-float">
+              <path d="M74 74 L68 42 L94 58 Q110 52 126 58 L152 42 L146 74 C154 92 146 114 110 114 C74 114 66 92 74 74 Z" fill="#FFFFFF" stroke="#3D312A" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M69 44 L92 58 Q82 70 74 70 Z" fill="#FB923C"/>
+              <path d="M151 44 L128 58 Q138 70 146 70 Z" fill="#FB923C"/>
+              <circle cx="94" cy="80" r="8" fill="#FFFFFF" stroke="#3D312A" stroke-width="2.5"/>
+              <circle cx="94" cy="80" r="4" fill="#3D312A"/>
+              <circle cx="126" cy="80" r="8" fill="#FFFFFF" stroke="#3D312A" stroke-width="2.5"/>
+              <circle cx="126" cy="80" r="4" fill="#3D312A"/>
+              <ellipse cx="110" cy="94" rx="6" ry="5" fill="#FB7185" stroke="#3D312A" stroke-width="2"/>
+              <text x="156" y="54" font-size="16" font-weight="900" fill="#D97757">!?</text>
+              <g transform="translate(46, 68) rotate(-12)">
+                <path d="M2 8 H24 L21 36 H5 Z" fill="#E6CCB2" stroke="#3D312A" stroke-width="2.5" stroke-linejoin="round"/>
+                <line x1="15" y1="0" x2="13" y2="14" stroke="#3D312A" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="10" cy="30" r="2.2" fill="#3D312A"/>
+                <circle cx="16" cy="28" r="2.2" fill="#3D312A"/>
+              </g>
+            </g>
+            <!-- 掀开的快递纸箱 -->
+            <path d="M54 114 L38 98 L62 96 L70 114 Z" fill="#D4A373" stroke="#3D312A" stroke-width="2.8" stroke-linejoin="round"/>
+            <path d="M166 114 L182 98 L158 96 L150 114 Z" fill="#D4A373" stroke="#3D312A" stroke-width="2.8" stroke-linejoin="round"/>
+            <rect x="54" y="114" width="112" height="66" rx="6" fill="#DDB892" stroke="#3D312A" stroke-width="3"/>
+            <rect x="64" y="132" width="92" height="24" rx="4" transform="rotate(-3 64 132)" fill="#FACC15" stroke="#3D312A" stroke-width="2.2"/>
+            <text x="110" y="148" text-anchor="middle" font-size="10.5" font-weight="900" fill="#3D312A" transform="rotate(-3 110 148)">已失联半年 · 刚看到!</text>
+          </svg>
+        `
+      },
+      GUNS: {
+        code: 'GUNS',
+        name: '嘴毒心软加特林',
+        coords: [4, 3, 2, 2, 3],
+        coreWeights: [1.5, 1, 1, 1.5, 1],
+        ssr: false,
+        tapeColor: '#D97757',
+        rarity: '人群分布约 8.2% · 刀子嘴豆腐心硬核样本',
+        quote: '“嘴上吐槽你审美真差，转头已经帮你点好了奶茶。”',
+        tags: ['#语言矮子行动巨人', '#互损互怼亲密法则', '#嘴硬外卖下单王'],
+        decayType: '玻璃密封罐型',
+        shelfLife: '表面看似易燃易爆随时翻车，实则抗造耐摔、越吵越铁，属于越陈越香的陈酿型友情。',
+        storage: '需搭配“抗开玩笑体质”食用，忌玻璃心过度解读其吐槽。',
+        spoilSign: '突然对你变得客客气气、夸你夸得像个陌生人——说明你们的关系已经退回安全距离了。',
+        firstAid: [
+          '① 直接接住 ta 的互怼梗，或者用同样的方式损回去；',
+          '② 收到 ta 嘴硬送来的奶茶或帮忙时，直接喊一声“义父大气”；',
+          '③ 遇到真事别客气，直接开口请 ta 帮忙，ta 会觉得你把 ta 当自己人。'
+        ],
+        taboo: '严禁把 ta 的善意调侃当成恶意攻击而冷战疏远，或对 ta 过度客气见外。',
+        ingredientLabels: [
+          { name: '行动派护短火力', color: '#D97757', key: 'A' },
+          { name: '刀子嘴幽默弹幕', color: '#E9A84C', key: 'B' },
+          { name: '不记仇爽快指数', color: '#6B9080', key: 'C' },
+          { name: '清醒靠谱兜底力', color: '#8C6BB1', key: 'E' }
+        ],
+        monologues: [
+          {
+            scene: '场景：朋友发来刚买的奇葩高价单品求夸',
+            sent: '“你认真的吗？趁七天无理由赶紧退了吧哈哈哈哈！”',
+            inner: '“也就咱俩这么熟我才敢说真话，换别人我早点赞夸好看了。”'
+          },
+          {
+            scene: '场景：朋友深夜加班哭诉被老板骂',
+            sent: '“早跟你说过那个方案不行！开门拿外卖，给你点了杨枝甘露。”',
+            inner: '“嘴上不损你两句我难受，但委屈是绝对不能让你白受的。”'
+          }
+        ],
+        sincereEssay: '你这辈子大概都说不出几句肉麻的煽情话，朋友买丑了衣服你第一个笑出声，朋友被坑了你先骂一句“活该”。可真到了对方需要帮忙的那一刻，跑得比谁都快、默默把奶茶和解决方案送到手边的，永远是你。',
+        manualSteps: [
+          'ta 骂你越狠说明把你当得越亲，大胆接住互怼梗即可；',
+          '真遇上事直接开口求助，ta 是朋友圈里跑得最快的实干派。'
+        ],
+        soulmate: { code: 'DUCK', reason: '一个嘴毒、一个嘴硬，互怼百无禁忌但关键时刻谁也不掉链子。' },
+        nemesis: { code: 'MASK', reason: '对方初期的客气防备，容易让你误以为对方不好相处而收起锋芒。' },
+        svg: `
+          <svg viewBox="0 0 220 220" class="w-full h-full die-cut-svg" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="110" cy="116" r="82" fill="#FFFFFF"/>
+            <!-- 气鼓鼓粉红小河狸 -->
+            <ellipse cx="64" cy="54" rx="10" ry="12" fill="#F472B6" stroke="#3D312A" stroke-width="2.8"/>
+            <ellipse cx="106" cy="54" rx="10" ry="12" fill="#F472B6" stroke="#3D312A" stroke-width="2.8"/>
+            <ellipse cx="85" cy="86" rx="34" ry="32" fill="#F472B6" stroke="#3D312A" stroke-width="3"/>
+            <path d="M64 74 L78 80" stroke="#3D312A" stroke-width="3" stroke-linecap="round"/>
+            <path d="M106 74 L92 80" stroke="#3D312A" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="72" cy="84" r="3.5" fill="#3D312A"/>
+            <circle cx="98" cy="84" r="3.5" fill="#3D312A"/>
+            <ellipse cx="85" cy="92" rx="5" ry="3.5" fill="#BE185D"/>
+            <rect x="80" y="96" width="5" height="6" rx="1" fill="#FFFFFF" stroke="#3D312A" stroke-width="1.5"/>
+            <rect x="85" y="96" width="5" height="6" rx="1" fill="#FFFFFF" stroke="#3D312A" stroke-width="1.5"/>
+            <!-- 加特林枪管 -->
+            <g class="anim-shake" transform="translate(64, 108)">
+              <rect x="0" y="6" width="66" height="28" rx="6" fill="#475569" stroke="#3D312A" stroke-width="3"/>
+              <line x1="16" y1="13" x2="64" y2="13" stroke="#94A3B8" stroke-width="3"/>
+              <line x1="16" y1="20" x2="64" y2="20" stroke="#94A3B8" stroke-width="3"/>
+              <line x1="16" y1="27" x2="64" y2="27" stroke="#94A3B8" stroke-width="3"/>
+              <rect x="62" y="4" width="10" height="32" rx="3" fill="#1E293B" stroke="#3D312A" stroke-width="2.5"/>
+            </g>
+            <!-- 红辣椒子弹 -->
+            <g transform="translate(142, 82)">
+              <path d="M4 18 Q18 16 26 4 Q28 14 14 24 Z" fill="#EF4444" stroke="#3D312A" stroke-width="2"/>
+              <path d="M16 34 Q28 32 34 22 Q36 30 24 38 Z" fill="#EF4444" stroke="#3D312A" stroke-width="2"/>
+            </g>
+            <!-- 机械臂偷偷递热奶茶 -->
+            <path d="M96 142 L112 166 L138 166" fill="none" stroke="#64748B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <g transform="translate(138, 142)">
+              <path d="M2 10 H28 L25 38 H5 Z" fill="#FDE68A" stroke="#3D312A" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M15 20 C13 17 9 18 9 21 C9 24 15 28 15 28 C15 28 21 24 21 21 C21 18 17 17 15 20 Z" fill="#F43F5E"/>
+            </g>
+          </svg>
+        `
+      },
+      TOUR: {
+        code: 'TOUR',
+        name: '操心命地陪导游',
+        coords: [5, 1, 3, 4, 2],
+        coreWeights: [1.5, 1.5, 1, 1, 1],
+        ssr: false,
+        tapeColor: '#E9A84C',
+        rarity: '人群分布约 7.4% · 聚光灯管家型活力样本',
+        quote: '“你们带张嘴来就行，路线、餐厅和忌口我全包了。”',
+        tags: ['#聚会攻略总设计师', '#全员忌口备忘录', '#永不冷场推进器'],
+        decayType: '恒温鲜奶型',
+        shelfLife: '只要有聚会、有饭局、有共同奔赴的热闹，保质期就永远处于满格状态；最怕长期冷场与单方面石沉大海。',
+        storage: '定期给予正向反馈与捧场，忌每次约局都临时放鸽子。',
+        spoilSign: '群里再也没有出现过你发的攻略链接和餐厅排队号，彻底退居二线当听众。',
+        firstAid: [
+          '① 主动在群里响应 ta 的提议，别让 ta 在群里唱独角戏；',
+          '② 赴约时真诚夸一句“这家店你选得太绝了，太懂我了”；',
+          '③ 偶尔反过来请 ta 吃顿饭，让大管家也享受一次被安排。'
+        ],
+        taboo: '严禁在 ta 提前三天订好位置、核对完忌口后，临出门前十分钟随意放鸽子。',
+        ingredientLabels: [
+          { name: '全局统筹推进力', color: '#D97757', key: 'A' },
+          { name: '照顾周全关怀度', color: '#E9A84C', key: 'D' },
+          { name: '热闹合群开放度', color: '#6B9080', key: 'B' },
+          { name: '付出期待回馈心', color: '#8C6BB1', key: 'C' }
+        ],
+        monologues: [
+          {
+            scene: '场景：大家在群里讨论周末去哪玩却没人拍板',
+            sent: '“我找了三家评分超高的店，A家不吃辣也能吃，我先去取个号！”',
+            inner: '“再不拍板这周又黄了，好不容易凑齐大家必须玩得尽兴。”'
+          },
+          {
+            scene: '场景：聚会结束收到朋友一句“今天玩得超开心”',
+            sent: '“哈哈开心就好，下次我再带你们去吃另一家！”',
+            inner: '“这几天的攻略没白做，满血复活！”'
+          }
+        ],
+        sincereEssay: '大家总觉得你天生爱热闹、精力用不完，却很少有人看见你在订餐厅前反复核对每个人忌口时的细心。你不是闲得慌才爱操心，你只是太珍惜大家能凑在一起的时光，想用自己的忙碌替所有人省去麻烦。',
+        manualSteps: [
+          '准时赴约并真诚夸赞 ta 选的餐厅与路线，就能让 ta 瞬间满血；',
+          '偶尔也反过来安排一次聚会，让大管家享受一次省心体验。'
+        ],
+        soulmate: { code: 'MASK', reason: '一个负责热情组织安排，一个负责安静捧场吐槽，默契十足。' },
+        nemesis: { code: 'DOOR', reason: '约十次推掉八次的极高边界感，会让你产生强烈的社交挫败感。' },
+        svg: `
+          <svg viewBox="0 0 220 220" class="w-full h-full die-cut-svg" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="110" cy="116" r="82" fill="#FFFFFF"/>
+            <!-- 巨型登山包 -->
+            <rect x="40" y="76" width="56" height="82" rx="18" fill="#6B9080" stroke="#3D312A" stroke-width="3"/>
+            <rect x="48" y="64" width="22" height="20" rx="3" transform="rotate(-12 48 64)" fill="#FEF08A" stroke="#3D312A" stroke-width="2"/>
+            <text x="59" y="77" text-anchor="middle" font-size="7.5" font-weight="900" fill="#3D312A">排队号</text>
+            <rect x="34" y="102" width="18" height="28" rx="4" fill="#38BDF8" stroke="#3D312A" stroke-width="2.2"/>
+            <!-- 元气金毛犬本体 -->
+            <ellipse cx="118" cy="144" rx="32" ry="34" fill="#FCD34D" stroke="#3D312A" stroke-width="3"/>
+            <circle cx="118" cy="96" r="34" fill="#FCD34D" stroke="#3D312A" stroke-width="3"/>
+            <ellipse cx="86" cy="100" rx="10" ry="20" transform="rotate(12 86 100)" fill="#D97706" stroke="#3D312A" stroke-width="2.8"/>
+            <ellipse cx="150" cy="100" rx="10" ry="20" transform="rotate(-12 150 100)" fill="#D97706" stroke="#3D312A" stroke-width="2.8"/>
+            <path d="M92 70 C96 50, 140 50, 144 70 Z" fill="#EF4444" stroke="#3D312A" stroke-width="2.8"/>
+            <path d="M88 70 L152 70" stroke="#3D312A" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="106" cy="92" r="3.5" fill="#3D312A"/>
+            <circle cx="130" cy="92" r="3.5" fill="#3D312A"/>
+            <path d="M110 104 Q118 114 126 104" fill="none" stroke="#3D312A" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M114 108 Q118 118 122 108 Z" fill="#FB7185"/>
+            <g class="anim-float" transform="translate(154, 42)">
+              <line x1="6" y1="6" x2="6" y2="96" stroke="#3D312A" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M6 8 L54 22 L6 36 Z" fill="#F97316" stroke="#3D312A" stroke-width="2.5" stroke-linejoin="round"/>
+              <text x="24" y="25" text-anchor="middle" font-size="8.5" font-weight="900" fill="#FFFFFF">集合啦!</text>
+            </g>
+          </svg>
+        `
+      },
+      FLAT: {
+        code: 'FLAT',
+        name: '毫无波澜心电图',
+        coords: [1, 3, 1, 2, 4],
+        ssr: true,
+        tapeColor: '#6B9080',
+        rarity: '✨ SSR 隐藏款（随机模拟 2.75% · 佛系稀世样本）',
+        quote: '“不问为何失联，不记友情账本，聚散全凭缘分。”',
+        tags: ['#顶级情绪免疫力', '#零账本真佛系', '#已与宇宙和解'],
+        decayType: '天然无添加型',
+        shelfLife: '超越保质期概念的天然矿泉水——没有添加剂，没有期待绑架，来者不拒、去者不留，永远清澈平淡。',
+        storage: '无需刻意保鲜，常温放置即可，随缘开启随时饮用。',
+        spoilSign: '几乎不存在“变质”，因为你从一开始就没有给任何关系设定过必须长久的执念。',
+        firstAid: [
+          '① 恭喜，此样本无需任何保鲜急救；',
+          '② 想聊天时随时发条消息，想独处时各自忙碌；',
+          '③ 一切自然流动就是最好的状态。'
+        ],
+        taboo: '严禁强行要求 ta 参加高内耗的情感表态，或逼问“我在你心里排第几”。',
+        ingredientLabels: [
+          { name: '零账本宇宙和解力', color: '#6B9080', key: 'C' },
+          { name: '稳定水平线情绪值', color: '#E9A84C', key: 'D' },
+          { name: '随缘聚散自主边界', color: '#8C6BB1', key: 'E' },
+          { name: '无欲无求省电模式', color: '#D97757', key: 'A' }
+        ],
+        monologues: [
+          {
+            scene: '场景：好朋友整整一周没回微信，第八天发来一张小猫照片',
+            sent: '（顺手回了一张更搞笑的猫猫表情包）',
+            inner: '“这猫挺胖啊……咦原来已经过了一周吗？没注意。”'
+          },
+          {
+            scene: '场景：曾经无话不谈的好友因工作忙渐渐疏远',
+            sent: '（看到对方近况顺利，默默点了个赞）',
+            inner: '“每个人都有自己的新旅程，各自精彩就很好。”'
+          }
+        ],
+        sincereEssay: '在人人都为“友情是不是变淡了”而焦虑的今天，你拥有一种极其罕见的心理免疫力。你不查岗、不翻旧账、不内耗，不是因为你冷漠，而是因为你真正懂得了“尊重每个人原本的样子，允许所有关系自然流动”。',
+        manualSteps: [
+          '和 ta 做朋友没有任何心理负担，想聊就聊、想忙就忙；',
+          '永远不用解释“为什么这几天没回消息”，见面开心就够了。'
+        ],
+        soulmate: { code: 'ZOMB', reason: '跨时空冻龄搭档，半年不联系见面照样零负担无缝衔接。' },
+        nemesis: { code: 'SOUR', reason: '你的极度佛系容易被高敏感的对方误读为“不够在乎我”。' },
+        svg: `
+          <svg viewBox="0 0 220 220" class="w-full h-full die-cut-svg" xmlns="http://www.w3.org/2000/svg">
+            <rect x="26" y="34" width="168" height="152" rx="24" fill="#FFFFFF"/>
+            <rect x="34" y="42" width="152" height="136" rx="18" fill="#E2E8F0" stroke="#3D312A" stroke-width="3.2"/>
+            <rect x="46" y="54" width="128" height="96" rx="10" fill="#0F172A" stroke="#3D312A" stroke-width="2.5"/>
+            <line x1="46" y1="86" x2="174" y2="86" stroke="#1E293B" stroke-width="1.5"/>
+            <line x1="46" y1="118" x2="174" y2="118" stroke="#1E293B" stroke-width="1.5"/>
+            <!-- 笔直绿色心电图 -->
+            <line x1="52" y1="124" x2="168" y2="124" stroke="#4ADE80" stroke-width="4" stroke-linecap="round"/>
+            <!-- 顶橘子墨镜水豚 -->
+            <g class="anim-float" transform="translate(62, 74)">
+              <ellipse cx="44" cy="32" rx="36" ry="18" fill="#D99B52" stroke="#3D312A" stroke-width="2.5"/>
+              <circle cx="20" cy="20" r="14" fill="#D99B52" stroke="#3D312A" stroke-width="2.5"/>
+              <circle cx="20" cy="4" r="6" fill="#F97316" stroke="#3D312A" stroke-width="1.8"/>
+              <path d="M20 -2 L24 -5" stroke="#16A34A" stroke-width="2" stroke-linecap="round"/>
+              <rect x="10" y="16" width="16" height="7" rx="2" fill="#1E293B"/>
+              <circle cx="68" cy="30" r="9" fill="#78350F" stroke="#3D312A" stroke-width="2"/>
+              <line x1="65" y1="22" x2="56" y2="16" stroke="#FACC15" stroke-width="2.2" stroke-linecap="round"/>
+            </g>
+            <text x="110" y="72" text-anchor="middle" font-size="10" font-weight="900" fill="#4ADE80">BPM: 00 · 已与宇宙和解</text>
+            <circle cx="64" cy="164" r="5" fill="#4ADE80" stroke="#3D312A" stroke-width="2"/>
+            <text x="122" y="168" text-anchor="middle" font-size="9.5" font-weight="900" fill="#475569">SSR · 顶级松弛感</text>
+          </svg>
+        `
+      },
+      BOWL: {
+        code: 'BOWL',
+        name: '人类高质量干饭桶',
+        coords: [3, 2, 1, 3, 3],
+        ssr: true,
+        tapeColor: '#D97757',
+        rarity: '✨ SSR 隐藏款（随机模拟 6.41% · 快乐稀世样本）',
+        quote: '“所有的矛盾与纠结，没有一顿火锅解决不了的。”',
+        tags: ['#聚会永远不扫兴', '#自带碗筷赴约王', '#快乐碳水治愈派'],
+        decayType: '天然无添加型',
+        shelfLife: '只要餐桌还在，保质期就无限续杯。没有什么矛盾是一顿火锅解决不了的，如果有，那就加两份肥牛。',
+        storage: '需定期投喂碳水、烤肉与热气腾腾的夜宵摊，严禁饿肚子讲大道理。',
+        spoilSign: '喊你出来吃饭你居然说“没胃口、不想吃”——说明天真的要塌了。',
+        firstAid: [
+          '① 什么都别说，直接发一家新开火锅店或烤肉店的定位；',
+          '② 告诉 ta“我请客，你带张嘴来就行”；',
+          '③ 锅一开、肉一涮，所有不愉快当场清零。'
+        ],
+        taboo: '严禁在聚会点菜时抠抠搜搜不让加菜，或在吃饭时大谈扫兴的负面说教。',
+        ingredientLabels: [
+          { name: '零内耗干饭纯粹度', color: '#D97757', key: 'C' },
+          { name: '不扫兴捧场含金量', color: '#E9A84C', key: 'D' },
+          { name: '随叫随到赴约率', color: '#6B9080', key: 'A' },
+          { name: '合群拼桌开放指数', color: '#8C6BB1', key: 'B' }
+        ],
+        monologues: [
+          {
+            scene: '场景：好朋友突然交了个新朋友，问要不要一起玩',
+            sent: '“太好了，周末约火锅终于能多点两个硬菜了！”',
+            inner: '“人多才好点菜嘛，毛肚黄喉鸭肠终于不用二选一了！”'
+          },
+          {
+            scene: '场景：群里讨论周末聚会去哪吃吵了半小时',
+            sent: '“我都行，定好了发定位，我准时到！”',
+            inner: '“只要管饱，去哪我都捧场，绝不给组织者添麻烦。”'
+          }
+        ],
+        sincereEssay: '成年人的世界已经够复杂了，而你是友情里最纯粹、最不扫兴的那道光。你不参与任何弯弯绕绕的心理博弈，只要和朋友坐在一张桌子上大快朵颐，对你来说就是最高级的治愈。有你在的局，永远充满烟火气。',
+        manualSteps: [
+          '不用问 ta “周末去哪玩、吃什么”，直接发餐厅定位即可；',
+          'ta 一定会准时带张嘴出现，成为整场最不扫兴的快乐源泉。'
+        ],
+        soulmate: { code: 'TOUR', reason: '一个负责找店做攻略，一个负责光盘捧场，天造地设的饭搭子。' },
+        nemesis: { code: 'DONK', reason: '饿着肚子听对方硬扛着讲大道理，会让你彻底失去耐心。' },
+        svg: `
+          <svg viewBox="0 0 220 220" class="w-full h-full die-cut-svg" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="110" cy="116" r="82" fill="#FFFFFF"/>
+            <path class="anim-steam" d="M74 52 Q68 42 76 34" fill="none" stroke="#F97316" stroke-width="2.5" stroke-linecap="round"/>
+            <path class="anim-steam-delay" d="M146 52 Q152 42 144 34" fill="none" stroke="#F97316" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- 堆成山的米饭与丸子 -->
+            <path d="M54 114 Q110 56 166 114 Z" fill="#FFFFFF" stroke="#3D312A" stroke-width="3"/>
+            <circle cx="92" cy="96" r="10" fill="#D97706" stroke="#3D312A" stroke-width="2.2"/>
+            <circle cx="126" cy="94" r="10" fill="#EF4444" stroke="#3D312A" stroke-width="2.2"/>
+            <circle cx="110" cy="80" r="9" fill="#FACC15" stroke="#3D312A" stroke-width="2.2"/>
+            <circle cx="80" cy="108" r="8" fill="#4ADE80" stroke="#3D312A" stroke-width="2"/>
+            <circle cx="140" cy="108" r="8" fill="#FB923C" stroke="#3D312A" stroke-width="2"/>
+            <!-- 肌肉手臂 -->
+            <path d="M46 132 C24 128 24 102 42 88" fill="none" stroke="#FDBA74" stroke-width="11" stroke-linecap="round"/>
+            <path d="M46 132 C24 128 24 102 42 88" fill="none" stroke="#3D312A" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M174 132 C196 128 196 102 178 88" fill="none" stroke="#FDBA74" stroke-width="11" stroke-linecap="round"/>
+            <path d="M174 132 C196 128 196 102 178 88" fill="none" stroke="#3D312A" stroke-width="2.8" stroke-linecap="round"/>
+            <!-- 巨型木筷子 -->
+            <line x1="36" y1="92" x2="78" y2="48" stroke="#92400E" stroke-width="4.2" stroke-linecap="round"/>
+            <line x1="42" y1="96" x2="88" y2="54" stroke="#92400E" stroke-width="4.2" stroke-linecap="round"/>
+            <!-- 红白搪瓷大饭盆 -->
+            <path d="M44 114 H176 L162 172 C160 180 60 180 58 172 Z" fill="#FFFDF9" stroke="#3D312A" stroke-width="3.2" stroke-linejoin="round"/>
+            <rect x="44" y="114" width="132" height="11" rx="4" fill="#EF4444" stroke="#3D312A" stroke-width="2.5"/>
+            <circle cx="110" cy="148" r="17" fill="#FEE2E2" stroke="#EF4444" stroke-width="2"/>
+            <text x="110" y="153" text-anchor="middle" font-size="11.5" font-weight="900" fill="#DC2626">干饭</text>
+          </svg>
+        `
+      }
+    };
+
+    const STANDARD_CODES = ['SOUR', 'MASK', 'POKE', 'DUCK', 'ACCT', 'DOOR', 'DONK', 'GPT', 'PUSA', 'ZOMB', 'GUNS', 'TOUR'];
+    const ALL_ROLE_ORDER = ['SOUR', 'MASK', 'POKE', 'DUCK', 'ACCT', 'DOOR', 'DONK', 'GPT', 'PUSA', 'ZOMB', 'GUNS', 'TOUR', 'FLAT', 'BOWL'];
+
+    const DIMENSIONS_META = [
+      { key: 'A', name: 'A · 主动趋近度', low: '1分 极度省电被动', high: '5分 高频主动破冰' },
+      { key: 'B', name: 'B · 社交分区度', low: '1分 对内外一致', high: '5分 熟人陌生人反差极大' },
+      { key: 'C', name: 'C · 账本敏感度', low: '1分 零账本真松弛', high: '5分 极在意付出对等' },
+      { key: 'D', name: 'D · 感性共情度', low: '1分 冷静理性拆解', high: '5分 共情力满格兜底' },
+      { key: 'E', name: 'E · 关系边界感', low: '1分 高融合易自我牺牲', high: '5分 高自主边界清晰' }
+    ];
+
+    const HABIT_STAMPS = [
+      '微信常年99+但秒回置顶',
+      '临出门前社交电量归零',
+      '嘴上说随便心里有杆秤',
+      '深夜情绪树洞值班员',
+      '没有火锅解决不了的事',
+      '绝不主动但随时在场'
+    ];
+
+    // ==================== 3. 状态管理 ====================
+    let currentStep = 0; // 0..19 为主线 20 题，20 为隐藏 Q21
+    let mainAnswers = {}; // { 0..19: 0..3 }
+    let hiddenAnswers = { FLAT: null, BOWL: null }; // 支持双隐藏顺延追问
+    let autoNextEnabled = true; // 默认开启选完自动跳转下一题
+    let autoNextTimer = null;
+    let currentRoleCode = 'SOUR';
+    let currentRoundedScores = { A: 3, B: 3, C: 3, D: 3, E: 3 };
+    let currentRawScores = { A: 3.0, B: 3.0, C: 3.0, D: 3.0, E: 3.0 };
+    let selectedStamps = new Set([0, 5]);
+
+    function clearAutoNextTimer() {
+      if (autoNextTimer) {
+        clearTimeout(autoNextTimer);
+        autoNextTimer = null;
+      }
+    }
+
+    function toggleAutoNext() {
+      autoNextEnabled = !autoNextEnabled;
+      clearAutoNextTimer();
+      updateAutoNextUI();
+      showToast(autoNextEnabled ? '⚡ 已开启：选完选项自动跳转下一题' : '⏸️ 已关闭自动跳转，可手动翻题');
+    }
+
+    function updateAutoNextUI() {
+      const btn = document.getElementById('auto-next-toggle');
+      const hint = document.getElementById('question-sub-hint');
+      if (!btn || !hint) return;
+      if (autoNextEnabled) {
+        btn.textContent = '⚡ 选完自动下一题：开';
+        btn.className = 'px-2.5 py-0.5 rounded-full border border-[#E5D4BD] bg-[#FFF8EE] text-[#D97757] font-bold hover:border-[#D97757] transition cursor-pointer';
+        hint.textContent = '选中选项后将自动翻至下一题（也可点题号随时修改）';
+      } else {
+        btn.textContent = '⏸️ 选完自动下一题：关';
+        btn.className = 'px-2.5 py-0.5 rounded-full border border-[#E2D1BC] bg-[#FAF3E8] text-[#8C7A6B] font-bold hover:border-[#D97757] transition cursor-pointer';
+        hint.textContent = '选中选项后请点击下方「下一题」继续';
+      }
+    }
+
+    function switchView(viewId) {
+      clearAutoNextTimer();
+      ['view-landing', 'view-quiz', 'view-result'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      const target = document.getElementById(viewId);
+      target.classList.remove('hidden');
+      target.classList.remove('animate-fade-up');
+      void target.offsetWidth;
+      target.classList.add('animate-fade-up');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      clearAutoNextTimer();
+      switchView('view-landing');
+    }
+
+    function startQuiz() {
+      clearAutoNextTimer();
+      currentStep = 0;
+      mainAnswers = {};
+      hiddenAnswers = { FLAT: null, BOWL: null };
+      document.getElementById('incomplete-banner').classList.add('hidden');
+      switchView('view-quiz');
+      updateAutoNextUI();
+      renderQuizUI();
+    }
+
+    function restartQuiz() {
+      startQuiz();
+    }
+
+    // ==================== 4. 精确计分与四阶确定性判定引擎 ====================
+    function computeScoreState() {
+      const raw = { A: 3.0, B: 3.0, C: 3.0, D: 3.0, E: 3.0 };
+      const tags = { FLAT: 0, BOWL: 0 };
+      let answeredCount = 0;
+
+      QUESTIONS.forEach((q, idx) => {
+        const optIdx = mainAnswers[idx];
+        if (optIdx !== undefined && q.options[optIdx]) {
+          answeredCount += 1;
+          const opt = q.options[optIdx];
+          Object.entries(opt.weights || {}).forEach(([dim, delta]) => {
+            raw[dim] += delta;
+          });
+          if (opt.tag === 'FLAT') tags.FLAT += 1;
+          if (opt.tag === 'BOWL') tags.BOWL += 1;
+        }
+      });
+
+      const clamped = {};
+      const rounded = {};
+      ['A', 'B', 'C', 'D', 'E'].forEach(dim => {
+        const cVal = Math.min(5.0, Math.max(1.0, Number(raw[dim].toFixed(4))));
+        clamped[dim] = cVal;
+        rounded[dim] = Math.min(5, Math.max(1, Math.round(raw[dim])));
+      });
+
+      // 仅当 20 道主线题全部作答完毕后，动态评估双隐藏资格与顺延状态机
+      let qualFlat = false;
+      let qualBowl = false;
+      let activeHiddenTarget = null;
+
+      if (answeredCount === QUESTIONS.length) {
+        qualFlat = (tags.FLAT >= 2 && raw.C <= 2.0 + 1e-9 && raw.A <= 2.5 + 1e-9);
+        qualBowl = (tags.BOWL >= 2 && raw.C <= 2.5 + 1e-9);
+
+        if (qualFlat) {
+          // 若 FLAT 未答或答对，当前聚焦 FLAT；若 FLAT 选了 B（不解锁）且同时满足 BOWL，则顺延切入 BOWL
+          if (hiddenAnswers.FLAT === 1 && qualBowl) {
+            activeHiddenTarget = 'BOWL';
+          } else {
+            activeHiddenTarget = 'FLAT';
+          }
+        } else if (qualBowl) {
+          activeHiddenTarget = 'BOWL';
+        }
+      }
+
+      return {
+        raw,
+        clamped,
+        rounded,
+        tags,
+        answeredCount,
+        qualFlat,
+        qualBowl,
+        triggeredHidden: activeHiddenTarget
+      };
+    }
+
+    // 查找所有未完成题目列表
+    function getUnansweredList() {
+      const state = computeScoreState();
+      const missing = [];
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        if (mainAnswers[i] === undefined) {
+          missing.push(i);
+        }
+      }
+      if (state.triggeredHidden && hiddenAnswers[state.triggeredHidden] === null) {
+        missing.push(20); // Q21
+      }
+      return missing;
+    }
+
+    // 渲染答题界面（顶部胶囊 + 当前题 + 导航与门禁按钮）
+    function renderQuizUI() {
+      const state = computeScoreState();
+      const missing = getUnansweredList();
+
+      // 若之前停留在 Q21，但用户修改前 20 题导致不再满足隐藏条件，则自动拉回 Q20
+      if (!state.triggeredHidden && currentStep === 20) {
+        currentStep = 19;
+        hiddenAnswers = { FLAT: null, BOWL: null };
+      }
+
+      const activeTarget = state.triggeredHidden;
+      const activeHiddenAns = activeTarget ? hiddenAnswers[activeTarget] : null;
+      const totalSteps = activeTarget ? 21 : 20;
+      const completedSteps = state.answeredCount + (activeTarget && activeHiddenAns !== null ? 1 : 0);
+
+      document.getElementById('answered-status-text').textContent = `已答 ${completedSteps} / ${totalSteps}`;
+      document.getElementById('quiz-counter').textContent = `第 ${currentStep + 1} / ${totalSteps} 题`;
+
+      // 渲染顶部可点击题号胶囊
+      const pillsGrid = document.getElementById('question-pills-grid');
+      let pillsHtml = '';
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        const isAns = mainAnswers[i] !== undefined;
+        const isCur = currentStep === i;
+        pillsHtml += `
+          <button onclick="jumpToStep(${i})" class="q-pill h-7 rounded-lg border text-[11px] font-code font-bold flex items-center justify-center ${
+            isCur ? 'current' : (isAns ? 'answered' : 'unanswered')
+          }">
+            ${i + 1}
+          </button>
+        `;
+      }
+      if (activeTarget) {
+        const isCur21 = currentStep === 20;
+        const isAns21 = activeHiddenAns !== null;
+        pillsHtml += `
+          <button onclick="jumpToStep(20)" class="q-pill h-7 rounded-lg border text-[11px] font-code font-bold flex items-center justify-center ${
+            isCur21 ? 'current' : (isAns21 ? 'answered' : 'ssr-pill')
+          }" title="隐藏追问第21题">
+            21★
+          </button>
+        `;
+      }
+      pillsGrid.innerHTML = pillsHtml;
+
+      // 渲染当前题目内容
+      const ssrBanner = document.getElementById('ssr-banner');
+      const stageBadge = document.getElementById('quiz-stage-badge');
+      const tape = document.getElementById('quiz-tape');
+      const numTag = document.getElementById('question-num-tag');
+      const qText = document.getElementById('question-text');
+      const optionsList = document.getElementById('options-list');
+
+      if (currentStep === 20 && activeTarget) {
+        const hq = HIDDEN_QUESTIONS[activeTarget];
+        ssrBanner.classList.remove('hidden');
+        stageBadge.textContent = (state.qualFlat && state.qualBowl && activeTarget === 'BOWL')
+          ? '彩蛋顺延加试 · 第二重特质核验'
+          : '彩蛋加试 · 稀世特质核验';
+        tape.style.backgroundColor = '#E9A84C';
+        numTag.textContent = 'Q21 · 隐藏追问';
+        qText.textContent = hq.text;
+
+        optionsList.innerHTML = hq.options.map((opt, idx) => `
+          <div onclick="chooseAnswer(${idx})" class="quiz-option ${activeHiddenAns === idx ? 'selected' : ''} p-4 sm:p-5 flex items-start gap-3.5">
+            <span class="opt-letter w-7 h-7 rounded-full border border-[#DFCEB8] bg-[#FAF3E8] text-xs font-code font-bold text-[#6D5B50] flex items-center justify-center shrink-0 mt-0.5">
+              ${opt.key}
+            </span>
+            <span class="text-sm sm:text-base text-[#3D312A] leading-relaxed font-medium">${opt.text}</span>
+          </div>
+        `).join('');
+      } else {
+        const q = QUESTIONS[currentStep];
+        const selectedOptIdx = mainAnswers[currentStep];
+        ssrBanner.classList.add('hidden');
+        stageBadge.textContent = q.stage;
+        tape.style.backgroundColor = q.tape;
+        numTag.textContent = q.id;
+        qText.textContent = q.text;
+
+        optionsList.innerHTML = q.options.map((opt, idx) => `
+          <div onclick="chooseAnswer(${idx})" class="quiz-option ${selectedOptIdx === idx ? 'selected' : ''} p-4 sm:p-5 flex items-start gap-3.5">
+            <span class="opt-letter w-7 h-7 rounded-full border border-[#DFCEB8] bg-[#FAF3E8] text-xs font-code font-bold text-[#6D5B50] flex items-center justify-center shrink-0 mt-0.5">
+              ${opt.key}
+            </span>
+            <span class="text-sm sm:text-base text-[#3D312A] leading-relaxed font-medium">${opt.text}</span>
+          </div>
+        `).join('');
+      }
+
+      // 更新上下题按钮状态与完卷解锁门禁
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const btnSubmit = document.getElementById('btn-submit');
+      const btnSubmitLabel = document.getElementById('btn-submit-label');
+      const maxStep = activeTarget ? 20 : 19;
+
+      btnPrev.disabled = currentStep === 0;
+      btnNext.disabled = currentStep >= maxStep;
+
+      if (missing.length === 0) {
+        document.getElementById('incomplete-banner').classList.add('hidden');
+        btnSubmit.className = 'btn-primary px-6 py-3 text-xs sm:text-sm font-black flex items-center justify-center gap-1.5';
+        btnSubmit.firstElementChild.textContent = '✨';
+        btnSubmitLabel.textContent = '揭晓我的保鲜档案';
+      } else {
+        const banner = document.getElementById('incomplete-banner');
+        if (!banner.classList.contains('hidden')) {
+          document.getElementById('incomplete-banner-text').textContent =
+            `还有 ${missing.length} 道题没有完成，暂时无法生成你的友情保鲜档案。点击这里，继续完成测试。`;
+        }
+        btnSubmit.className = 'btn-locked px-6 py-3 text-xs sm:text-sm font-black flex items-center justify-center gap-1.5';
+        btnSubmit.firstElementChild.textContent = '🔒';
+        btnSubmitLabel.textContent = `还差 ${missing.length} 题解锁档案`;
+      }
+    }
+
+    // 选中选项：先高亮反馈，开启自动跳题时延迟 320ms 平滑翻页
+    function chooseAnswer(optIdx) {
+      clearAutoNextTimer();
+      const prevState = computeScoreState();
+      const answeredStep = currentStep;
+      let triggeredDoubleHidden = false;
+
+      if (answeredStep === 20 && prevState.triggeredHidden) {
+        const target = prevState.triggeredHidden;
+        hiddenAnswers[target] = optIdx;
+        // 若刚在 FLAT Q21 选了 B（不解锁）且同时满足 BOWL，自动顺延切至 BOWL Q21
+        if (target === 'FLAT' && optIdx === 1 && prevState.qualBowl) {
+          triggeredDoubleHidden = true;
+          showToast('✨ 触发第二重隐藏彩蛋追问！');
+        }
+      } else {
+        mainAnswers[answeredStep] = optIdx;
+      }
+
+      const nextState = computeScoreState();
+      // 若刚刚答完最后一道主线题且首次触发 Q21，给予轻量提示
+      if (!prevState.triggeredHidden && nextState.triggeredHidden) {
+        showToast('✨ 触发隐藏彩蛋！已解锁第 21 题终极追问');
+      }
+
+      renderQuizUI();
+
+      // 若触发双隐藏顺延，停留在第 21 题界面展示第二重追问，不往后跳
+      if (triggeredDoubleHidden) {
+        return;
+      }
+
+      if (autoNextEnabled) {
+        autoNextTimer = setTimeout(() => {
+          autoNextTimer = null;
+          const latestState = computeScoreState();
+          const maxStep = latestState.triggeredHidden ? 20 : 19;
+
+          if (answeredStep < maxStep) {
+            currentStep = answeredStep + 1;
+            renderQuizUI();
+          } else {
+            // 已到达最后一题：若前面有漏题则自动跳去第一道漏题，否则高亮解锁后的揭晓按钮
+            const missing = getUnansweredList();
+            if (missing.length > 0) {
+              currentStep = missing[0];
+              renderQuizUI();
+              showToast(`还有 ${missing.length} 道漏题，已为你自动跳转`);
+            } else {
+              const submitBtn = document.getElementById('btn-submit');
+              if (submitBtn) {
+                submitBtn.classList.remove('anim-pulse-submit');
+                void submitBtn.offsetWidth;
+                submitBtn.classList.add('anim-pulse-submit');
+              }
+            }
+          }
+        }, 320);
+      }
+    }
+
+    function jumpToStep(stepIdx) {
+      clearAutoNextTimer();
+      currentStep = stepIdx;
+      renderQuizUI();
+    }
+
+    function prevQuestion() {
+      clearAutoNextTimer();
+      if (currentStep > 0) {
+        currentStep -= 1;
+        renderQuizUI();
+      }
+    }
+
+    function nextQuestion() {
+      clearAutoNextTimer();
+      const state = computeScoreState();
+      const maxStep = state.triggeredHidden ? 20 : 19;
+      if (currentStep < maxStep) {
+        currentStep += 1;
+        renderQuizUI();
+      } else if (state.triggeredHidden && currentStep === 19) {
+        currentStep = 20;
+        renderQuizUI();
+      }
+    }
+
+    function jumpToFirstUnanswered() {
+      clearAutoNextTimer();
+      const missing = getUnansweredList();
+      if (missing.length > 0) {
+        currentStep = missing[0];
+        renderQuizUI();
+      }
+    }
+
+    // 严格校验并提交结果
+    function attemptSubmitTest() {
+      const missing = getUnansweredList();
+      if (missing.length > 0) {
+        const banner = document.getElementById('incomplete-banner');
+        document.getElementById('incomplete-banner-text').textContent =
+          `还有 ${missing.length} 道题没有完成，暂时无法生成你的友情保鲜档案。点击这里，继续完成测试。`;
+        banner.classList.remove('hidden');
+        currentStep = missing[0];
+        renderQuizUI();
+        return;
+      }
+
+      const state = computeScoreState();
+      currentRoundedScores = state.rounded;
+      currentRawScores = state.clamped;
+
+      // 第一阶：SSR 隐藏角色优先校验（支持 FLAT -> BOWL 顺延）
+      if (state.qualFlat && hiddenAnswers.FLAT === 0) {
+        renderFullResultPage('FLAT', state.rounded, state.clamped);
+        return;
+      }
+      if (state.qualBowl && hiddenAnswers.BOWL === 0) {
+        renderFullResultPage('BOWL', state.rounded, state.clamped);
+        return;
+      }
+
+      // 第二、三、四阶：常规 12 角色归一化核心加权确定性匹配
+      const matchedCode = matchRegularRoleDeterministic(state.raw, state.clamped, state.rounded);
+      renderFullResultPage(matchedCode, state.rounded, state.clamped);
+    }
+
+    // 四阶归一化加权确定性匹配函数（消除分母偏置与数组顺序偏置）
+    function matchRegularRoleDeterministic(raw, clamped, rounded) {
+      const dims = ['A', 'B', 'C', 'D', 'E'];
+      const rVec = dims.map(d => rounded[d]);
+      const cVec = dims.map(d => clamped[d]);
+      const rawDevVec = dims.map(d => raw[d] - 3.0);
+      const EPS = 1e-9;
+
+      // 软保护过滤：针对强账本敏感角色（SOUR / ACCT），仅当原始分 C >= 3.5 时进入候选池
+      let eligibleCodes = STANDARD_CODES.filter(code => {
+        const guard = ROLES[code].softGuardC;
+        return guard === undefined || raw.C + EPS >= guard;
+      });
+      if (eligibleCodes.length === 0) {
+        eligibleCodes = [...STANDARD_CODES];
+      }
+
+      // 第二阶：整数坐标归一化加权曼哈顿距离
+      let minIntDist = Infinity;
+      const withIntDist = eligibleCodes.map(code => {
+        const role = ROLES[code];
+        const pVec = role.coords;
+        const wVec = role.coreWeights || [1, 1, 1, 1, 1];
+        const wSum = wVec.reduce((a, b) => a + b, 0);
+        const dInt = pVec.reduce((sum, p, i) => sum + wVec[i] * Math.abs(rVec[i] - p), 0) / wSum;
+        if (dInt < minIntDist) minIntDist = dInt;
+        return { code, pVec, wVec, wSum, dInt };
+      });
+
+      let candidates = withIntDist.filter(item => Math.abs(item.dInt - minIntDist) <= EPS);
+      if (candidates.length === 1) return candidates[0].code;
+
+      // 第三阶：同尺度未取整连续归一化加权曼哈顿距离
+      let minRawDist = Infinity;
+      candidates = candidates.map(item => {
+        const dRaw = item.pVec.reduce((sum, p, i) => sum + item.wVec[i] * Math.abs(cVec[i] - p), 0) / item.wSum;
+        if (dRaw < minRawDist) minRawDist = dRaw;
+        return { ...item, dRaw };
+      });
+      candidates = candidates.filter(item => Math.abs(item.dRaw - minRawDist) <= EPS);
+      if (candidates.length === 1) return candidates[0].code;
+
+      // 第四阶 A：连续归一化加权欧氏距离（均衡度优先）
+      let minEuclid = Infinity;
+      candidates = candidates.map(item => {
+        const dEuc = Math.sqrt(
+          item.pVec.reduce((sum, p, i) => sum + item.wVec[i] * Math.pow(cVec[i] - p, 2), 0) / item.wSum
+        );
+        if (dEuc < minEuclid) minEuclid = dEuc;
+        return { ...item, dEuc };
+      });
+      candidates = candidates.filter(item => Math.abs(item.dEuc - minEuclid) <= EPS);
+      if (candidates.length === 1) return candidates[0].code;
+
+      // 第四阶 B：角色核心权重偏差轴与用户净倾向的点积一致性
+      let maxAlign = -Infinity;
+      candidates = candidates.map(item => {
+        const align = item.pVec.reduce((sum, p, i) => sum + item.wVec[i] * (p - 3.0) * rawDevVec[i], 0) / item.wSum;
+        if (align > maxAlign) maxAlign = align;
+        return { ...item, align };
+      });
+      candidates = candidates.filter(item => Math.abs(item.align - maxAlign) <= EPS);
+      if (candidates.length === 1) return candidates[0].code;
+
+      // 第四阶 C：固定字母序锁定（ACCT -> ZOMB），与数组顺序无关
+      candidates.sort((a, b) => a.code.localeCompare(b.code));
+      return candidates[0].code;
+    }
+
+    // ==================== 5. 渲染完整结果页 ====================
+    function renderFullResultPage(roleCode, roundedScores, rawScores) {
+      currentRoleCode = roleCode;
+      const role = ROLES[roleCode];
+      switchView('view-result');
+
+      // 模块 1：手账封面主卡
+      document.getElementById('res-tape').style.backgroundColor = role.tapeColor;
+      document.getElementById('res-code').textContent = role.code;
+      document.getElementById('res-rarity').textContent = role.rarity;
+      document.getElementById('res-name').textContent = role.name;
+      document.getElementById('res-sticker').innerHTML = role.svg;
+      document.getElementById('res-quote').textContent = role.quote;
+      document.getElementById('res-tags').innerHTML = role.tags.map(t => `
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#FFFDF9] border border-[#E5D4BD] text-[#6D5B50]">${t}</span>
+      `).join('');
+
+      // 模块 2：出厂质检单
+      document.getElementById('res-decay-type').textContent = role.decayType;
+      document.getElementById('res-shelf-life').textContent = role.shelfLife;
+      document.getElementById('res-storage').textContent = role.storage;
+      document.getElementById('res-spoil-sign').textContent = role.spoilSign;
+      document.getElementById('res-first-aid').innerHTML = role.firstAid.map(s => `<li>${s}</li>`).join('');
+      document.getElementById('res-taboo').textContent = role.taboo;
+
+      // 模块 3：动态友情成分表 & 变体批注
+      renderPersonalizedIngredients(role, roundedScores, rawScores);
+
+      // 模块 4：五维友情观察坐标系
+      document.getElementById('res-dimensions-list').innerHTML = DIMENSIONS_META.map(dim => {
+        const rVal = roundedScores[dim.key];
+        const pct = (rVal / 5) * 100;
+        return `
+          <div>
+            <div class="flex items-center justify-between text-xs font-bold mb-1">
+              <span class="text-[#3D312A]">${dim.name}</span>
+              <span class="font-code text-[#D97757] font-black">${rVal} / 5 分</span>
+            </div>
+            <div class="w-full h-2.5 bg-[#EFE4D6] rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-[#E9A84C] to-[#D97757] rounded-full transition-all duration-500" style="width: ${pct}%;"></div>
+            </div>
+            <div class="flex items-center justify-between text-[10px] text-[#9A877A] mt-1">
+              <span>${dim.low}</span>
+              <span>${dim.high}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 模块 5：表面微信台词 vs 真实内心戏 & 使用说明书
+      document.getElementById('res-monologues').innerHTML = role.monologues.map(m => `
+        <div class="p-4 rounded-2xl bg-[#FAF3E8] border border-[#EADCCB] space-y-2">
+          <div class="text-[11px] font-bold text-[#9A877A]">${m.scene}</div>
+          <div class="bg-white p-2.5 rounded-xl border border-[#EFE3D2] text-xs sm:text-sm text-[#3D312A]">
+            <span class="font-bold text-[#6B9080]">你发出去的微信：</span>${m.sent}
+          </div>
+          <div class="bg-[#FFF4EE] p-2.5 rounded-xl border border-[#F3D5C8] text-xs sm:text-sm text-[#7F271A]">
+            <span class="font-bold text-[#D97757]">你真实的内心戏：</span>${m.inner}
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('res-sincere-essay').textContent = role.sincereEssay;
+      document.getElementById('res-manual-list').innerHTML = role.manualSteps.map(step => `
+        <li class="flex items-start gap-2"><span class="text-[#D97757] font-bold">•</span><span>${step}</span></li>
+      `).join('');
+
+      // 模块 6：个性手账贴纸印章
+      renderHabitStamps();
+
+      // 模块 7：天选搭子 / 天敌 + 双人速查器 + 14种全图鉴
+      const sm = ROLES[role.soulmate.code];
+      const nm = ROLES[role.nemesis.code];
+      document.getElementById('res-soulmate-title').textContent = `${sm.code} · ${sm.name}`;
+      document.getElementById('res-soulmate-desc').textContent = role.soulmate.reason;
+      document.getElementById('res-nemesis-title').textContent = `${nm.code} · ${nm.name}`;
+      document.getElementById('res-nemesis-desc').textContent = role.nemesis.reason;
+
+      initPairSelectors(roleCode, role.soulmate.code);
+      renderAllRolesGallery(roleCode);
+    }
+
+    function renderPersonalizedIngredients(role, roundedScores, rawScores) {
+      const weights = role.ingredientLabels.map(item => Math.max(0.8, rawScores[item.key] + 1.2));
+      const total = weights.reduce((a, b) => a + b, 0);
+      let pcts = weights.map(w => Math.round((w / total) * 100));
+      const diff = 100 - pcts.reduce((a, b) => a + b, 0);
+      pcts[0] += diff;
+
+      document.getElementById('res-ingredient-bar').innerHTML = role.ingredientLabels.map((item, idx) => `
+        <div style="width: ${pcts[idx]}%; background-color: ${item.color};" class="h-full transition-all duration-500"></div>
+      `).join('');
+
+      document.getElementById('res-ingredients-grid').innerHTML = role.ingredientLabels.map((item, idx) => `
+        <div class="p-2.5 rounded-xl bg-[#FAF3E8] border border-[#EADCCB] flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${item.color};"></span>
+            <span class="text-xs font-bold text-[#4A3B32]">${item.name}</span>
+          </div>
+          <span class="font-code text-xs font-black text-[#3D312A]">${pcts[idx]}%</span>
+        </div>
+      `).join('');
+
+      let subtypeTitle = `✨ 你的独特变体批注 · 标准纯粹型「${role.name}」`;
+      let subtypeDesc = `你的五维得分与「${role.name}」原型高度契合。你在友情里既有鲜明的个人底色，又保留了恰到好处的相处温度，是朋友圈里极具辨识度的存在。`;
+
+      if (rawScores.E >= 3.8 && role.coords[4] <= 3) {
+        subtypeTitle = `✨ 你的独特变体批注 · 清醒高边界版「${role.name}」`;
+        subtypeDesc = `和一般容易在关系里妥协的同类不同，你的关系边界感格外清晰——你重感情，但绝不会为了讨好谁而牺牲自己的睡眠与底线；一旦确认频道不合，你比谁都撤得干脆。`;
+      } else if (rawScores.D >= 3.8 && role.coords[3] <= 2) {
+        subtypeTitle = `✨ 你的独特变体批注 · 隐形暖心共情版「${role.name}」`;
+        subtypeDesc = `虽然外在表现克制理性，但你的感性共情力远高于同类平均值。很多时候你嘴上不说软话，其实早就默默记住了朋友的每一处委屈，在背后悄悄托底。`;
+      } else if (rawScores.A >= 3.8 && role.coords[0] <= 2) {
+        subtypeTitle = `✨ 你的独特变体批注 · 主动破冰进阶版「${role.name}」`;
+        subtypeDesc = `你的主动趋近度高于同类型平均水平，说明面对真正认定的朋友，你愿意主动放下被动保护壳，率先迈出破冰的第一步。`;
+      } else if (rawScores.C <= 2.2 && role.coords[2] >= 4) {
+        subtypeTitle = `✨ 你的独特变体批注 · 豁达降噪版「${role.name}」`;
+        subtypeDesc = `你的账本敏感度比同类更低，这意味着你正在学会放下对“绝对对等”的执念，在保留细腻感受的同时，拥有了更舒展的松弛感。`;
+      }
+
+      document.getElementById('res-subtype-title').textContent = subtypeTitle;
+      document.getElementById('res-subtype-desc').textContent = subtypeDesc;
+    }
+
+    function renderHabitStamps() {
+      const grid = document.getElementById('habit-stamps-grid');
+      document.getElementById('stamped-count').textContent = `已盖章 ${selectedStamps.size} 枚`;
+      grid.innerHTML = HABIT_STAMPS.map((text, idx) => {
+        const isStamped = selectedStamps.has(idx);
+        return `
+          <div onclick="toggleStamp(${idx})" class="habit-chip ${isStamped ? 'stamped' : ''} px-3.5 py-2.5 text-xs flex items-center justify-between gap-2">
+            <span>${isStamped ? '☑' : '☐'} ${text}</span>
+            <span class="text-[10px] opacity-75">${isStamped ? '已盖章' : '点击盖章'}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleStamp(idx) {
+      if (selectedStamps.has(idx)) {
+        selectedStamps.delete(idx);
+      } else {
+        selectedStamps.add(idx);
+      }
+      renderHabitStamps();
+    }
+
+    // ==================== 6. 双人友情保鲜速查器 ====================
+    function initPairSelectors(selfCode, defaultFriendCode) {
+      const optionsHtml = ALL_ROLE_ORDER.map(c => `<option value="${c}">${c} · ${ROLES[c].name}</option>`).join('');
+      const selfSel = document.getElementById('pair-self-select');
+      const friendSel = document.getElementById('pair-friend-select');
+      selfSel.innerHTML = optionsHtml;
+      friendSel.innerHTML = optionsHtml;
+      selfSel.value = selfCode;
+      friendSel.value = defaultFriendCode || 'POKE';
+      updatePairDiagnosis();
+    }
+
+    function updatePairDiagnosis() {
+      const c1 = document.getElementById('pair-self-select').value;
+      const c2 = document.getElementById('pair-friend-select').value;
+      const r1 = ROLES[c1];
+      const r2 = ROLES[c2];
+
+      let comboName = `「${r1.name}」×「${r2.name}」`;
+      let shelfBadge = '常温保鲜 · 365 天稳定续航';
+      let forecast = `自然保质期预测：你们一个偏重${r1.tags[0].replace('#', '')}，一个自带${r2.tags[0].replace('#', '')}，日常相处磨合度良好。`;
+      let mutualTips = `💡 双向保鲜贴士：${r1.name}记得多用直白话术表达需求；${r2.name}则在对方需要空间或偏爱时给予清晰反馈。`;
+
+      if (c1 === c2) {
+        comboName = `镜像双子星 · 双倍「${r1.name}」`;
+        shelfBadge = '灵魂共振 · 懂彼此所有潜台词';
+        forecast = `自然保质期预测：你们几乎是彼此在友情里的镜像，对方一个眼神就能秒懂意图，几乎不需要额外解释成本。`;
+        mutualTips = `💡 双向保鲜贴士：高度同频虽然舒服，但遇到小别扭时记得主动打破僵局，别把同款小脾气叠加放大。`;
+      } else if (r1.soulmate.code === c2 || r2.soulmate.code === c1) {
+        comboName = `天选保鲜拍档 · 互补满分组合`;
+        shelfBadge = '恒温长青 · 终身免检保质期';
+        forecast = `自然保质期预测：绝佳互补组合！${r1.name}的相处需求恰好能被${r2.name}稳稳接住，越处越有默契。`;
+        mutualTips = `💡 双向保鲜贴士：保持你们天然的相处节奏即可，偶尔一起约顿火锅就能让保质期无限续杯。`;
+      } else if (r1.nemesis.code === c2 || r2.nemesis.code === c1) {
+        comboName = `极限拉扯组 · 需要刻意保鲜`;
+        shelfBadge = '常温易波动 · 建议搭配定期沟通';
+        forecast = `自然保质期预测：你们在社交频率或边界需求上存在天然反差——${r1.name}在意的细节，${r2.name}可能完全没意识到。`;
+        mutualTips = `💡 双向保鲜贴士：提前把各自的微信回复习惯和社交电量底线摊开说清，反而能处出意外惊喜！`;
+      }
+
+      const icebreaker = `我刚在《如果友情有保质期》测出我是【${r1.code} ${r1.name}】！如果是【${r2.code} ${r2.name}】的你，咱俩的友情保质期是「${shelfBadge.split(' · ')[0]}」，快来签收你的《友情使用说明书》！`;
+
+      document.getElementById('pair-combo-name').textContent = comboName;
+      document.getElementById('pair-shelf-badge').textContent = shelfBadge;
+      document.getElementById('pair-forecast').textContent = forecast;
+      document.getElementById('pair-mutual-tips').textContent = mutualTips;
+      document.getElementById('pair-icebreaker-preview').textContent = icebreaker;
+      document.getElementById('pair-icebreaker-preview').dataset.fullText = icebreaker;
+    }
+
+    function copyPairIcebreaker() {
+      const text = document.getElementById('pair-icebreaker-preview').dataset.fullText || '';
+      copyToClipboard(text, '已复制微信暗号，快发给好朋友对暗号吧！');
+    }
+
+    // ==================== 7. 结果页底部：全部 14 种角色档案图鉴 ====================
+    function renderAllRolesGallery(myCode) {
+      const gallery = document.getElementById('all-roles-gallery');
+      gallery.innerHTML = ALL_ROLE_ORDER.map(code => {
+        const r = ROLES[code];
+        const isMine = code === myCode;
+        return `
+          <div onclick="openRoleModal('${code}')" class="p-3.5 rounded-2xl bg-[#FFFDF9] border-2 ${isMine ? 'border-[#D97757] bg-[#FFF8F2]' : 'border-[#EADCCB]'} hover:border-[#E9A84C] transition cursor-pointer flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-1.5">
+                <span class="font-code text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#3D312A] text-white">${r.code}</span>
+                ${isMine
+                  ? `<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#D97757] text-white">我的角色</span>`
+                  : (r.ssr
+                    ? `<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#FEF3C7] text-[#92400E]">✨ SSR</span>`
+                    : `<span class="text-[10px] font-bold text-[#9A877A]">${r.decayType.replace('型', '')}</span>`
+                  )
+                }
+              </div>
+              <div class="w-24 h-24 mx-auto my-1 flex items-center justify-center">
+                ${r.svg}
+              </div>
+            </div>
+            <div class="text-center mt-1 pt-1.5 border-t border-[#F3E5D0]">
+              <div class="font-serif-journal text-xs sm:text-sm font-black text-[#3D312A]">${r.name}</div>
+              <div class="text-[10px] text-[#9A877A] mt-0.5">点击查看保质期档案 ›</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openRoleModal(code) {
+      const r = ROLES[code];
+      if (!r) return;
+      document.getElementById('modal-role-code').textContent = r.code;
+      document.getElementById('modal-role-name').textContent = r.name;
+      document.getElementById('modal-role-rarity').textContent = r.rarity;
+      document.getElementById('modal-role-decay').textContent = r.decayType;
+      document.getElementById('modal-role-svg').innerHTML = r.svg;
+      document.getElementById('modal-role-quote').textContent = r.quote;
+      document.getElementById('modal-role-shelf').textContent = r.shelfLife;
+      document.getElementById('modal-role-storage').textContent = r.storage;
+      document.getElementById('modal-role-essay').textContent = r.sincereEssay;
+
+      const modal = document.getElementById('role-detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeRoleModal() {
+      const modal = document.getElementById('role-detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('role-detail-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'role-detail-modal') closeRoleModal();
+    });
+
+    // ==================== 8. 一键复制分享文案与 Toast ====================
+    function copyShareSummary() {
+      const r = ROLES[currentRoleCode];
+      const stamps = Array.from(selectedStamps).map(i => HABIT_STAMPS[i]).join(' / ');
+      const summary = [
+        `📒 我的《个人友情保鲜档案》已出炉！`,
+        `本命角色：【${r.code} · ${r.name}】`,
+        `稀缺度：${r.rarity}`,
+        `专属保质期：${r.decayType} —— ${r.quote}`,
+        stamps ? `个性手账印章：${stamps}` : '',
+        `天选保鲜搭子：${ROLES[r.soulmate.code].code} ${ROLES[r.soulmate.code].name}`,
+        `你也来测测你在友情里扮演什么「角色」吧！`
+      ].filter(Boolean).join('\n');
+
+      copyToClipboard(summary, '已复制专属友情保鲜档案，快去分享吧！');
+    }
+
+    function copyToClipboard(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(msg);
+      } catch (e) {
+        showToast('复制失败，请手动长按复制');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      setTimeout(() => toast.classList.add('opacity-0'), 2200);
+    }
+  </script>
+</body>
+</html>
